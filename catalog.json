@@ -1387,6 +1387,32 @@
     "status": "draft"
   },
   {
+    "id": "newton-second-law",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 8 — Newton’s second law and applications",
+      "fr": "Chapitre 8 — Deuxième loi de Newton et applications"
+    },
+    "book": {
+      "en": "Sections 8.2 to 8.5, Experiments 8.1–8.2, Examples 8.1–8.6, Exercises 6, 11, 14, 15, 19 · pages 105–114",
+      "fr": "Parties 8.2 à 8.5, expériences 8.1–8.2, exemples 8.1–8.6, exercices 6, 11, 14, 15, 19 · pages 105–114"
+    },
+    "title": {
+      "en": "Newton’s second law and applications",
+      "fr": "Deuxième loi de Newton et applications"
+    },
+    "summary": {
+      "en": "Air-table recording of a puck pulled by a spring (Experiment 8.1): T / a is constant and equals the mass; ΣF = m a for a box with friction and a block on an incline; Newton’s tube with air and in vacuum; projectile motion with its velocity components; speed and period of a satellite on a circular orbit.",
+      "fr": "Enregistrement sur table à coussin d’air d’un autoporteur tiré par un ressort (expérience 8.1) : T / a est constant et égal à la masse ; ΣF = m a pour une caisse avec frottement et un bloc sur un plan incliné ; tube de Newton avec de l’air et dans le vide ; mouvement d’un projectile avec les composantes de sa vitesse ; vitesse et période d’un satellite sur une orbite circulaire."
+    },
+    "path": "sims/sec2s/newton-second-law/",
+    "thumb": "sims/sec2s/newton-second-law/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
