@@ -386,8 +386,10 @@ function drawFuseScene(ctx, st, e) {
     drawCurrentArrows(ctx, [[CX + 62, CY], [XR, CY], [XR, BY], [XL, BY], [XL, CY], [CX - 62, CY]], anim.ph, (x, y) => (Math.abs(y - BY) < 1 && (Math.abs(x - LX) < 40 || Math.abs(x - FX) < 46)) || (Math.abs(y - CY) < 1 && Math.abs(x - SWX) < 62));
     labelI(ctx, XR + 22, (CY + BY) / 2, Math.PI / 2);
   } else if (e.big) {
-    drawCurrentArrows(ctx, [[CX + 62, CY], [XR, CY], [XR, BY], [XL, BY], [XL, CY], [CX - 62, CY]], anim.ph * 3, (x, y) => (Math.abs(y - BY) < 1 && Math.abs(x - FX) < 46) || (Math.abs(y - CY) < 1 && Math.abs(x - SWX) < 62));
+    // short circuit: the current goes through the thick wire (negligible resistance), none through the lamp
+    drawCurrentArrows(ctx, [[CX + 62, CY], [XR, CY], [XR, BY], [LX + 30, BY], [LX + 30, BY + 50], [LX - 30, BY + 50], [LX - 30, BY], [XL, BY], [XL, CY], [CX - 62, CY]], anim.ph * 3, (x, y) => (Math.abs(y - BY) < 1 && Math.abs(x - FX) < 46) || (Math.abs(y - CY) < 1 && Math.abs(x - SWX) < 62));
     labelI(ctx, XR + 22, (CY + BY) / 2, Math.PI / 2);
+    tag(ctx, t('fuse.lampNoI'), LX + 105, BY - 44, cssVar('--bad'), 12);
   }
   if (hotWire && st.fuse === 'copper') tag(ctx, t('fuse.fire'), 300, 200, cssVar('--bad'), 16);
 }
