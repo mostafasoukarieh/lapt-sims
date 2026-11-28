@@ -1413,6 +1413,32 @@
     "status": "draft"
   },
   {
+    "id": "center-of-mass",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 9 — Systems of particles",
+      "fr": "Chapitre 9 — Systèmes de particules"
+    },
+    "book": {
+      "en": "Sections 9.3 to 9.6, Examples 9.1–9.4, Figures 9.13–9.15, Exercises 8, 9, 12, 15–18 · pages 126–136",
+      "fr": "Parties 9.3 à 9.6, exemples 9.1–9.4, figures 9.13–9.15, exercices 8, 9, 12, 15–18 · pages 126–136"
+    },
+    "title": {
+      "en": "Systems of particles: centre of mass",
+      "fr": "Systèmes de particules : centre de masse"
+    },
+    "summary": {
+      "en": "Centre of mass of particles on an axis (a rod balanced on G) and in a plane, plates with a missing part; air-table recordings of a turning puck and of two pucks joined by a spring; the theorem of the centre of mass (box, two particles, train); a person on a boat, blocks pushed apart, an exploding box and bomb: G at rest or in uniform motion.",
+      "fr": "Centre de masse de particules sur un axe (tige en équilibre sur G) et dans un plan, plaques avec une partie enlevée ; enregistrements sur table à coussin d’air d’un autoporteur qui tourne et de deux autoporteurs reliés par un ressort ; le théorème du centre de masse (caisse, deux particules, train) ; une personne sur un bateau, des blocs écartés, une caisse et une bombe qui explosent : G au repos ou en mouvement uniforme."
+    },
+    "path": "sims/sec2s/center-of-mass/",
+    "thumb": "sims/sec2s/center-of-mass/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
