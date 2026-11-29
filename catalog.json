@@ -1517,6 +1517,32 @@
     "status": "draft"
   },
   {
+    "id": "work-energy",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 11 — Work and energy",
+      "fr": "Chapitre 11 — Travail et énergie"
+    },
+    "book": {
+      "en": "Sections 11.1 to 11.5, Experiment 11.1, Examples 11.1–11.4, Exercises 5–8, 11, 13–22 · pages 155–172",
+      "fr": "Parties 11.1 à 11.5, expérience 11.1, exemples 11.1–11.4, exercices 5–8, 11, 13–22 · pages 155–172"
+    },
+    "title": {
+      "en": "Work and energy",
+      "fr": "Travail et énergie"
+    },
+    "summary": {
+      "en": "Work of a force and of the weight, couple and power, the work-energy theorem on an inclined air table, conservation of mechanical energy (slide, pendulum, loop, ice dome, parachutist), spring gun and falling stick.",
+      "fr": "Travail d’une force et du poids, couple et puissance, théorème de l’énergie cinétique sur une table à coussin d’air inclinée, conservation de l’énergie mécanique (toboggan, pendule, looping, dôme de glace, parachutiste), pistolet à ressort et tige qui tombe."
+    },
+    "path": "sims/sec2s/work-energy/",
+    "thumb": "sims/sec2s/work-energy/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
