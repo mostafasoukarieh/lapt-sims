@@ -1309,6 +1309,32 @@
     "status": "draft"
   },
   {
+    "id": "vibrations-waves",
+    "grade": "sec1",
+    "grades": [
+      "sec1"
+    ],
+    "chapter": {
+      "en": "Chapter 7 — Vibrations and waves",
+      "fr": "Chapitre 7 — Vibrations et ondes"
+    },
+    "book": {
+      "en": "Experiments 7.1 to 7.5, Examples 7.1 and 7.2, ripple tank, Problems 1 to 6 · pages 91–101",
+      "fr": "Expériences 7.1 à 7.5, exemples 7.1 et 7.2, cuve à ondes, problèmes 1 à 6 · pages 91–101"
+    },
+    "title": {
+      "en": "Vibrations and waves",
+      "fr": "Vibrations et ondes"
+    },
+    "summary": {
+      "en": "Period of a pendulum measured with a stopwatch, amplitude and frequency; a signal and a wave on a rope; ripple tank with a stroboscope and a ruler (λ and v = λ f); transverse and longitudinal waves; sound on an oscilloscope and electromagnetic waves.",
+      "fr": "Période d’un pendule mesurée au chronomètre, amplitude et fréquence ; signal et onde sur une corde ; cuve à ondes avec stroboscope et règle (λ et v = λ f) ; ondes transversales et longitudinales ; son sur l’oscilloscope et ondes électromagnétiques."
+    },
+    "path": "sims/sec1/vibrations-waves/",
+    "thumb": "sims/sec1/vibrations-waves/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "periodic-motion-waves",
     "grade": "sec2s",
     "grades": [
