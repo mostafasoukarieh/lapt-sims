@@ -1439,6 +1439,32 @@
     "status": "draft"
   },
   {
+    "id": "rotation-moments",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 10 — Rotational dynamics",
+      "fr": "Chapitre 10 — Dynamique de rotation"
+    },
+    "book": {
+      "en": "Sections 10.1 to 10.4 and 10.6, Examples 10.1–10.3 and 10.5, Table 10.1, Exercises 1–16 and 18 · pages 138–154",
+      "fr": "Parties 10.1 à 10.4 et 10.6, exemples 10.1–10.3 et 10.5, tableau 10.1, exercices 1–16 et 18 · pages 138–154"
+    },
+    "title": {
+      "en": "Rotation, moment of a force and equilibrium",
+      "fr": "Rotation, moment d’une force et équilibre"
+    },
+    "summary": {
+      "en": "Translation, rotation and combined motions (box, disk, cable car, big wheel, rolling wheel); moments of inertia of particles and of the solids of Table 10.1; the moment of a force on a door; moments of several forces with their signs; the couple and its independence of the axis, the plumber’s wrench; equilibrium of a hinged rod, a rod on a fulcrum, a sphere against a wall, a ruler at the edge of a table and a lever.",
+      "fr": "Translation, rotation et mouvements combinés (caisse, disque, téléphérique, grande roue, roue qui roule) ; moments d’inertie de particules et des solides du tableau 10.1 ; le moment d’une force sur une porte ; moments de plusieurs forces avec leurs signes ; le couple et son indépendance de l’axe, la clé du plombier ; équilibre d’une tige articulée, d’une tige sur un appui, d’une sphère contre un mur, d’une règle au bord d’une table et d’un levier."
+    },
+    "path": "sims/sec2s/rotation-moments/",
+    "thumb": "sims/sec2s/rotation-moments/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
