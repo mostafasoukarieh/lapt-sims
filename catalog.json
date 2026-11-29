@@ -1283,6 +1283,32 @@
     "status": "draft"
   },
   {
+    "id": "newton-laws",
+    "grade": "sec1",
+    "grades": [
+      "sec1"
+    ],
+    "chapter": {
+      "en": "Chapter 17 — Newton’s laws",
+      "fr": "Chapitre 17 — Lois de Newton"
+    },
+    "book": {
+      "en": "17.1 to 17.4, Experiments 17.1 to 17.3, Examples 17.1 and 17.2, Problems 1, 5, 7, 8, 9 and 11 · pages 187–197",
+      "fr": "17.1 à 17.4, expériences 17.1 à 17.3, exemples 17.1 et 17.2, problèmes 1, 5, 7, 8, 9 et 11 · pages 187–197"
+    },
+    "title": {
+      "en": "Newton’s laws",
+      "fr": "Lois de Newton"
+    },
+    "summary": {
+      "en": "Galileo’s experiment for the principle of inertia; puck pulled by a suspended mass on an air table (the student measures the recording and finds a); pairs of forces of interaction (two spring balances, body on a table or a string, girls on an ice rink); variation of g with altitude.",
+      "fr": "Expérience de Galilée pour le principe de l’inertie ; mobile tiré par une masse suspendue sur une table à coussin d’air (l’élève mesure l’enregistrement et trouve a) ; paires de forces d’interaction (deux dynamomètres, corps sur une table ou un fil, filles sur une patinoire) ; variation de g avec l’altitude."
+    },
+    "path": "sims/sec1/newton-laws/",
+    "thumb": "sims/sec1/newton-laws/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "periodic-motion-waves",
     "grade": "sec2s",
     "grades": [
