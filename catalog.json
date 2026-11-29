@@ -1257,6 +1257,32 @@
     "status": "draft"
   },
   {
+    "id": "resultant-forces",
+    "grade": "sec1",
+    "grades": [
+      "sec1"
+    ],
+    "chapter": {
+      "en": "Chapter 16 — Force and interaction (16.6)",
+      "fr": "Chapitre 16 — Force et interaction (16.6)"
+    },
+    "book": {
+      "en": "16.6 Resultant of two forces, Experiment 16.3, Questions 16.1 and 16.2 · pages 182–183",
+      "fr": "16.6 Résultante de deux forces, expérience 16.3, questions 16.1 et 16.2 · pages 182–183"
+    },
+    "title": {
+      "en": "Resultant of two forces",
+      "fr": "Résultante de deux forces"
+    },
+    "summary": {
+      "en": "Resultant of two collinear forces (rope pulled by three persons, forces of opposite directions); Experiment 16.3 with three spring balances and the parallelogram drawn on paper; construction of the resultant of two concurrent forces.",
+      "fr": "Résultante de deux forces colinéaires (corde tirée par trois personnes, forces de sens contraires) ; expérience 16.3 avec trois dynamomètres et le parallélogramme tracé sur le papier ; construction de la résultante de deux forces concourantes."
+    },
+    "path": "sims/sec1/resultant-forces/",
+    "thumb": "sims/sec1/resultant-forces/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "periodic-motion-waves",
     "grade": "sec2s",
     "grades": [
