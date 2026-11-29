@@ -8,6 +8,7 @@ import { createButton, createSegmented, createSlider, el } from '../../../shared
 import { setupCanvas, cssVar, onThemeChange, roundRect } from '../../../shared/draw.js';
 import { label } from '../../../shared/figures.js';
 import { calcCell, calcSig, calcDone } from '../../../shared/calc-cell.js';
+import { SYM, sup, nuclide, ball, drawNucleus } from '../../../shared/nuclide.js';
 
 const TAU = 2 * Math.PI;
 const W = 600;
@@ -19,7 +20,6 @@ const M_NUCLEON = 1.7e-27;           // kg, average mass of a nucleon (18.4)
 const U_KG = 1.66053e-27, U_MEV = 931.5;
 const MP = 1.00728, MN = 1.00866;    // u (Application 18.4 and exercise)
 
-const SYM = ['n', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd', 'In', 'Sn', 'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba', 'La', 'Ce', 'Pr', 'Nd', 'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb', 'Lu', 'Hf', 'Ta', 'W', 'Re', 'Os', 'Ir', 'Pt', 'Au', 'Hg', 'Tl', 'Pb', 'Bi', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Th', 'Pa', 'U', 'Np', 'Pu', 'Am', 'Cm', 'Bk', 'Cf', 'Es', 'Fm'];
 const NAMED = new Set([...Array(21).keys()].slice(1).concat([26, 92]));
 // isotopes table of the book (18.2): [A, abundance %]
 const ISO = { 1: [[1, '99.985'], [2, '0.015'], [3, '0.0001']], 6: [[12, '98.89']], 8: [[16, '99.759'], [17, '0.037'], [18, '0.204']], 17: [[35, '75.4'], [37, '24.6']], 92: [[234, '0.006'], [235, '0.718'], [238, '99.276']] };
@@ -30,9 +30,6 @@ const NUCLEI = { H2: [1, 2, 2.01355], He4: [2, 4, 4.00150], Li7: [3, 7, 7.01436]
 const PARTICLES = { p: 1.67261e-27, n: 1.67492e-27, e: 9.10953e-31, H: 1.67261e-27 + 9.10953e-31 };
 const EB = (k) => { const [Z, A, m] = NUCLEI[k], dm = Z * MP + (A - Z) * MN - m; return { dm, E: dm * U_MEV, EA: (dm * U_MEV) / A }; };
 
-const sup = (n) => String(n).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
-const sub = (n) => String(n).split('').map((d) => '₀₁₂₃₄₅₆₇₈₉'[d]).join('');
-const nuclide = (Z, A) => `${sup(A)}${sub(Z)}${SYM[Z] ?? '?'}`;
 
 function initialState(tab) {
   switch (tab) {
@@ -68,21 +65,6 @@ function rule(ctx, key, h = 46, params) {
   const lines = t(key, params).split('\n');
   lines.forEach((s, i) => label(ctx, s, W / 2, 10 + (h * (i + 0.5)) / lines.length, { size: 13, weight: 800, halo: false }));
 }
-function ball(ctx, x, y, r, proton) {
-  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  g.addColorStop(0, proton ? '#ff9a8f' : '#d7dde3'); g.addColorStop(1, proton ? '#c8352b' : '#7d8994');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-}
-// nucleons packed on a sunflower spiral, protons and neutrons mixed regularly
-function drawNucleus(ctx, cx, cy, Z, N, r) {
-  const A = Z + N, R = r * 1.05 * Math.sqrt(A);
-  const pts = [];
-  for (let i = 0; i < A; i++) { const rr = R * Math.sqrt((i + 0.5) / A), a = i * 2.39996; pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }
-  pts.sort((p, q) => p[1] - q[1]);
-  let zLeft = Z;
-  pts.forEach(([x, y], i) => { const p = zLeft > 0 && (Z * (i + 1)) / A >= Z - zLeft + 0.5; if (p) zLeft--; ball(ctx, x, y, r, p); });
-}
-
 function draw() {
   if (!shell) return;
   const tab = shell.tab;

@@ -1805,5 +1805,28 @@
     "path": "sims/sec3gsls/atomic-nucleus/",
     "thumb": "sims/sec3gsls/atomic-nucleus/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "radioactivity",
+    "grade": "sec3gsls",
+    "chapter": {
+      "en": "Chapter 19: Radioactivity",
+      "fr": "Chapitre 19 : Radioactivité"
+    },
+    "book": {
+      "en": "19.1 to 19.13 · Applications 19.1 and 19.2 · pages 317–329",
+      "fr": "19.1 à 19.13 · Applications 19.1 et 19.2 · pages 317–329"
+    },
+    "title": {
+      "en": "Radioactivity",
+      "fr": "Radioactivité"
+    },
+    "summary": {
+      "en": "γ rays from nuclear energy levels, α, β⁻ and β⁺ decays with the laws of conservation, energy of α decay, random character with a Geiger counter, decay law and period, uranium–radium family.",
+      "fr": "Rayonnement γ et niveaux d’énergie du noyau, désintégrations α, β⁻ et β⁺ avec les lois de conservation, énergie de la désintégration α, caractère aléatoire avec un compteur Geiger, loi de décroissance et période, famille uranium-radium."
+    },
+    "path": "sims/sec3gsls/radioactivity/",
+    "thumb": "sims/sec3gsls/radioactivity/thumb.png",
+    "status": "draft"
   }
 ]

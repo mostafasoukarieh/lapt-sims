@@ -27,3 +27,15 @@ export function parseNum(str) {
   const m = str.trim().replace(/\s+/g, '').replace(MINUS, '-').match(/^-?\d+(?:[.,]\d+)?/);
   return m ? parseFloat(m[0].replace(',', '.')) : NaN;
 }
+
+// sci(1.5e-9, 2) → "1.5 × 10⁻⁹" (EN) / "1,5 × 10⁻⁹" (FR); values between 0.01 and 10 000 are written plainly.
+const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+export function sci(value, sig = 3, lang = getLang()) {
+  if (value == null || !Number.isFinite(value)) return '—';
+  if (value === 0) return '0';
+  const a = Math.abs(value);
+  if (a >= 0.01 && a < 10000) return num(value, Math.max(0, sig - 1 - Math.floor(Math.log10(a))), lang);
+  let e = Math.floor(Math.log10(a)), m = value / 10 ** e;
+  if (Math.abs(Number(m.toFixed(sig - 1))) >= 10) { e += 1; m /= 10; }
+  return `${num(m, sig - 1, lang)} × 10${String(e).split('').map((c) => SUP[c]).join('')}`;
+}
