@@ -1958,5 +1958,28 @@
     "path": "sims/sec3gsls/radioactivity/",
     "thumb": "sims/sec3gsls/radioactivity/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "nuclear-reactions",
+    "grade": "sec3gsls",
+    "chapter": {
+      "en": "Chapter 20: Nuclear reactions",
+      "fr": "Chapitre 20 : Réactions nucléaires provoquées"
+    },
+    "book": {
+      "en": "20.1 to 20.6 · Application 20.1 · pages 336–345",
+      "fr": "20.1 à 20.6 · Application 20.1 · pages 336–345"
+    },
+    "title": {
+      "en": "Nuclear reactions",
+      "fr": "Réactions nucléaires provoquées"
+    },
+    "summary": {
+      "en": "Cards: conservation laws and first transmutations, fission of uranium 235, chain reaction, fusion, nuclear waste, absorbed and equivalent doses.",
+      "fr": "Cartes : lois de conservation et premières transmutations, fission de l’uranium 235, réaction en chaîne, fusion, déchets nucléaires, dose absorbée et équivalent de dose."
+    },
+    "path": "sims/sec3gsls/nuclear-reactions/",
+    "thumb": "sims/sec3gsls/nuclear-reactions/thumb.png",
+    "status": "draft"
   }
 ]
