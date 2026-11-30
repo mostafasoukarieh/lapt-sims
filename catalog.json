@@ -1569,6 +1569,32 @@
     "status": "draft"
   },
   {
+    "id": "electric-field",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 15 — Electric field",
+      "fr": "Chapitre 15 — Champ électrique"
+    },
+    "book": {
+      "en": "Sections 15.1 to 15.7, Examples 15.1–15.2, Questions 15.2–15.3, Exercises 1–26 · pages 228–240",
+      "fr": "Parties 15.1 à 15.7, exemples 15.1–15.2, questions 15.2–15.3, exercices 1–26 · pages 228–240"
+    },
+    "title": {
+      "en": "Electric field",
+      "fr": "Champ électrique"
+    },
+    "summary": {
+      "en": "Coulomb’s law (two charges, hydrogen atom, two spheres before and after contact); field of a point charge, centrifugal or centripetal; superposition with the parallelogram, field lines and the point where E = 0; semolina grains in castor oil between plates and around a rod; uniform field between plates and the force on a proton, an electron or an ion; work of the electric force along any path, the electron-volt and the electric potential energy.",
+      "fr": "Loi de Coulomb (deux charges, atome d’hydrogène, deux sphères avant et après le contact) ; champ d’une charge ponctuelle, centrifuge ou centripète ; superposition avec le parallélogramme, lignes de champ et point où E = 0 ; grains de semoule dans l’huile de ricin entre deux plaques et autour d’une tige ; champ uniforme entre deux plaques et force sur un proton, un électron ou un ion ; travail de la force électrique sur un chemin quelconque, électron-volt et énergie potentielle électrique."
+    },
+    "path": "sims/sec2s/electric-field/",
+    "thumb": "sims/sec2s/electric-field/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
