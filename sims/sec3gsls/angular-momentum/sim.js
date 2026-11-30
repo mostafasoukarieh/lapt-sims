@@ -178,7 +178,7 @@ function drawParticle(ctx, st) {
       label(ctx, it.name, px + 14 * Math.cos(-it.phi), py + 14 * Math.sin(-it.phi) + 2, { size: 12, weight: 800, color: it.color });
       // velocity (tangent), in the sense of the motion
       const L = Math.sign(it.w) * Math.min(90, 12 + Math.abs(it.w) * 7);
-      if (it.w !== 0) vec(ctx, px, py, px - L * Math.sin(-it.phi), py + L * Math.cos(-it.phi), it.color, 'v');
+      if (it.w !== 0) vec(ctx, px, py, px + L * Math.sin(-it.phi), py - L * Math.cos(-it.phi), it.color, 'v');
     }
     if (st.mode === 'particle') label(ctx, 'r', cx + (st.r * 5) / 2 * Math.cos(-st.phi) + 10, cy + (st.r * 5) / 2 * Math.sin(-st.phi) - 10, { size: 13, weight: 800 });
   } else {
