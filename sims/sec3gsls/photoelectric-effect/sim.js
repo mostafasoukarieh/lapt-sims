@@ -339,7 +339,7 @@ function updateEinstein() {
     const v = Ek > 0 ? Math.sqrt((2 * Ek * E1) / ME) / 1e5 : 0;
     return el('tr', {}, [td(t(`me.${r.metal}`)), td(num(r.lam, 0)),
       cell(st, r, 'J', EJ * 1e19, 2, relTol(EJ * 1e19, 0.01), 'fb.EJOk', 'fb.EJWrong'),
-      cell(st, r, 'e', Ee, 2, relTol(Ee, 0.012), 'fb.EeVOk', 'fb.EeVWrong', !calcDone(r, 'J')),
+      cell(st, r, 'e', Ee, 2, relTol(Ee, 0.025), 'fb.EeVOk', 'fb.EeVWrong', !calcDone(r, 'J')),
       cell(st, r, 'k', Math.max(0, Ek), 2, 0.025, Ek > 0 ? 'fb.EkOk' : 'fb.Ek0Ok', 'fb.EkWrong', !calcDone(r, 'e')),
       cell(st, r, 'v', v, 1, relTol(v, 0.02, 0.06), 'fb.vOk', 'fb.vWrong', !calcDone(r, 'k'))]);
   });
