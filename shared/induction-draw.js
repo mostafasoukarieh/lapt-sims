@@ -29,15 +29,42 @@ export function drawGalvanometer(ctx, x, y, i, { max = 5, unit = 'mA', letter = 
   ctx.fillStyle = '#fff'; ctx.font = font(13, 800); ctx.fillText(letter, x, y - 61);
 }
 
-// Solenoid along x from x0 to x1, radius r (px). s = +1 / −1: current arrows on the front of the turns (up / down); 0: none.
-export function drawSolenoid(ctx, x0, x1, y, r, { turns = 9, s = 0 } = {}) {
-  const dx = (x1 - x0) / (turns - 1), rx = Math.min(7, dx * 0.45);
-  ctx.lineWidth = 3.2;
-  ctx.strokeStyle = cssVar('--copper'); ctx.globalAlpha = 0.45;
-  for (let k = 0; k < turns; k++) { const x = x0 + k * dx; ctx.beginPath(); ctx.ellipse(x, y, rx, r, 0, Math.PI / 2, (3 * Math.PI) / 2); ctx.stroke(); }
+// Solenoid along x from x0 to x1, radius r (px), seen from the side as a helix so that the winding sense can be read:
+// back strands thin and pale behind a light tube, front strands thick and bright in front of it.
+// hand = −1 (default): going up on the front strands the wire moves towards −x (current from the right end to the left end
+// when it goes up on the front); hand = +1: the other winding.
+// s = +1 / −1: current arrows on the front strands, upwards / downwards (on the screen); 0: none.
+export function drawSolenoid(ctx, x0, x1, y, r, { turns = 9, s = 0, hand = -1 } = {}) {
+  const p = (x1 - x0) / turns, h = p / 2, bul = p * 0.55;
+  // front strand k: bottom → top; back strand: top of front k → bottom of the next front strand (towards −hand… +hand)
+  const fb = (k) => x0 + k * p + (hand < 0 ? h + h / 2 : h / 2); // x of the bottom end of front strand k
+  const ft = (k) => fb(k) + hand * h;                              // x of its top end
+  const strand = (xa, ya, xb, yb, dx) => { ctx.beginPath(); ctx.moveTo(xa, ya); ctx.bezierCurveTo(xa + dx, ya - (ya - yb) * 0.25, xb + dx, yb + (ya - yb) * 0.25, xb, yb); ctx.stroke(); };
+  ctx.lineCap = 'round';
+  // back strands
+  ctx.strokeStyle = cssVar('--copper'); ctx.globalAlpha = 0.5; ctx.lineWidth = 1.8;
+  for (let k = 0; k < turns; k++) {
+    const xt = ft(k), xb = xt + hand * h;
+    if (xb < x0 - 2 || xb > x1 + 2) continue;
+    strand(xt, y - r, xb, y + r, -bul);
+  }
   ctx.globalAlpha = 1;
-  for (let k = 0; k < turns; k++) { const x = x0 + k * dx; ctx.beginPath(); ctx.ellipse(x, y, rx, r, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke(); }
-  if (s) { ctx.fillStyle = cssVar('--current'); for (let k = 1; k < turns; k += 2) arrowHead(ctx, x0 + k * dx + rx, y, s > 0 ? -Math.PI / 2 : Math.PI / 2); }
+  // the tube (support) between the back and the front strands
+  ctx.fillStyle = cssVar('--surface'); ctx.globalAlpha = 0.4;
+  ctx.fillRect(x0, y - r * 0.92, x1 - x0, r * 1.84);
+  ctx.globalAlpha = 1;
+  // front strands
+  ctx.strokeStyle = cssVar('--copper'); ctx.lineWidth = 3.6;
+  for (let k = 0; k < turns; k++) strand(fb(k), y + r, ft(k), y - r, bul);
+  ctx.lineCap = 'butt';
+  if (s) {
+    ctx.fillStyle = cssVar('--current');
+    for (let k = 0; k < turns; k += 2) {
+      const xa = fb(k), xb = ft(k), xm = (xa + xb) / 2 + bul * 0.75;
+      const ang = Math.atan2(-2 * r, xb - xa);
+      arrowHead(ctx, xm, y, s > 0 ? ang : ang + Math.PI);
+    }
+  }
 }
 
 // LED drawn as a diagram symbol, pointing in direction a (rad): it conducts in the direction of its arrow. on: 0…1.

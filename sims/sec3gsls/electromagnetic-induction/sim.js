@@ -84,6 +84,8 @@ const loop = createLoop({
         induce(st, phiOf(gap(st), TURNS_LED, st.pole), dt, 0.025);
         const b1 = clamp((st.e - LED_ON) / 1.2, 0, 1), b2 = clamp((-st.e - LED_ON) / 1.2, 0, 1);
         st.led1 = Math.max(b1, st.led1 - dt / 0.35); st.led2 = Math.max(b2, st.led2 - dt / 0.35);
+        // keep the induced current, faces and field on the screen 1.5 s after the motion, so that they can be read
+        if (Math.abs(st.e) > 0.25) { st.indSign = Math.sign(st.e); st.indT = 1.5; } else st.indT = Math.max(0, (st.indT || 0) - dt);
       } else {
         induce(st, RAIL.B * RAIL.l * (st.rx - RAIL.xL) / RAIL.k, dt);
         st.vS += ((-st.e / (RAIL.B * RAIL.l)) - st.vS) * Math.min(1, dt / 0.05);
@@ -141,9 +143,9 @@ function smallGalvano(ctx, x, y, i, scale = 0.72) {
   ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); drawGalvanometer(ctx, 0, 0, i, { max: 5 }); ctx.restore();
 }
 // coil of the magnet scenes with its two leads going down to (xa, yb) and (xb, yb)
-function coilScene(ctx, st, turns) {
+function coilScene(ctx, st, turns, s = 0) {
   const x0 = st.cx, x1 = st.cx + COIL.len, y = COIL.y;
-  drawSolenoid(ctx, x0, x1, y, COIL.r, { turns });
+  drawSolenoid(ctx, x0, x1, y, COIL.r, { turns, s });
   wire(ctx, [[x0, y + COIL.r], [x0, y + COIL.r + 30]], cssVar('--copper'), 3);
   wire(ctx, [[x1, y + COIL.r], [x1, y + COIL.r + 30]], cssVar('--copper'), 3);
   // axis
@@ -310,7 +312,9 @@ function drawVary(ctx, st) {
 /* ---------- Tab 4: Lenz's law (Exp. 8.4, Application 8.3) ---------- */
 function drawLenz(ctx, st) {
   if (st.mode === 'rod') { drawRails(ctx, st, { lenz: true }); note(ctx, 'lz.rodNote', W / 2, 330); return; }
-  coilScene(ctx, st, 14);
+  const induced = (st.indT || 0) > 0, leftN = st.indSign < 0;
+  // flux increasing → current A′ → A in the coil → upwards on the front strands (winding drawn by drawSolenoid)
+  coilScene(ctx, st, 8, induced ? (leftN ? 1 : -1) : 0);
   magnet(ctx, st);
   const y = COIL.y + COIL.r + 30, xa = st.cx, xb = st.cx + COIL.len;
   label(ctx, 'A', xa - 12, y + 6, { size: 12, weight: 800 });
@@ -326,8 +330,8 @@ function drawLenz(ctx, st) {
   label(ctx, t('lz.led1'), xb + 36, 270, { size: 12, weight: 800, align: 'left', color: cssVar('--s5') });
   label(ctx, t('lz.led2'), xb + 36, 330, { size: 12, weight: 800, align: 'left', color: cssVar('--s1') });
   // induced faces while the flux changes
-  if (Math.abs(st.e) > 0.25) {
-    const leftN = st.e < 0; // flux (along +x) increasing → induced field towards −x → the face towards the magnet is a north face
+  if (induced) {
+    // flux (along +x) increasing → induced field towards −x → the face towards the magnet is a north face
     const cL = leftN ? cssVar('--mag-n') : cssVar('--mag-s');
     label(ctx, leftN ? 'N' : 'S', st.cx - 2, COIL.y - COIL.r - 16, { size: 16, weight: 800, color: cL });
     label(ctx, t(leftN ? 'lz.faceN' : 'lz.faceS'), st.cx + COIL.len / 2, COIL.y - COIL.r - 36, { size: 12, weight: 700, color: cL });
@@ -336,6 +340,13 @@ function drawLenz(ctx, st) {
     if (leftN) arrow(ctx, xb - 10, COIL.y + COIL.r + 18, xa + 10, COIL.y + COIL.r + 18, 8);
     else arrow(ctx, xa + 10, COIL.y + COIL.r + 18, xb - 10, COIL.y + COIL.r + 18, 8);
     label(ctx, 'i', mid, COIL.y + COIL.r + 6, { size: 13, weight: 800, color: C.cur() });
+    // induced magnetic field inside the coil (right-hand rule)
+    ctx.fillStyle = C.B(); ctx.strokeStyle = C.B(); ctx.lineWidth = 3;
+    // drawn along the axis and out of the face it leaves (the north face)
+    if (leftN) arrow(ctx, mid, COIL.y, xa - 30, COIL.y, 11); else arrow(ctx, mid, COIL.y, xb + 30, COIL.y, 11);
+    label(ctx, t('lz.Bi'), leftN ? xa - 26 : xb + 26, COIL.y - 24, { size: 13, weight: 800, color: C.B(), align: leftN ? 'right' : 'left' });
+    label(ctx, t('lz.rightHand1'), W / 2, 364, { size: 11, weight: 600, color: cssVar('--muted') });
+    label(ctx, t('lz.rightHand2'), W / 2, 382, { size: 11, weight: 600, color: cssVar('--muted') });
   }
   dragHint(ctx, st.mx, COIL.y + 34);
   note(ctx, 'lz.fast', W / 2, 22);
