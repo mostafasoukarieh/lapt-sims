@@ -13,7 +13,7 @@ import { drawEnergyBars, plotCurves } from '../../../shared/energy-bars.js';
 const TAU = 2 * Math.PI;
 const W = 600;
 const TABS = ['particle', 'theorem', 'skater', 'disk', 'rods'];
-const HEIGHTS = { particle: 400, theorem: 440, skater: 400, disk: 400, rods: 460 };
+const HEIGHTS = { particle: 430, theorem: 440, skater: 400, disk: 400, rods: 460 };
 
 /* ================================================================
    Model and book values
@@ -72,6 +72,7 @@ function requestDraw() {
 }
 onThemeChange(() => requestDraw());
 
+const PXCM = 3.4, VSC = 25; // 1 cm ↔ 3.4 px on the drawing; 1 m/s ↔ 25 px for the velocity
 const SLOW = { particle: 0.25, hoop: 0.05, fly: 0.02 };
 const loop = createLoop({
   step(dt) {
@@ -161,12 +162,12 @@ function draw() {
 
 /* ---------- Tab 1: σ = I θ′ ---------- */
 function drawParticle(ctx, st) {
-  const cx = 250, cy = 200;
+  const cx = 250, cy = 220;
   senseArrow(ctx, 520, 50);
   note(ctx, 'p.topView', 20, 22);
   if (st.mode === 'particle' || st.mode === 'two') {
     const items = st.mode === 'particle'
-      ? [{ r: st.r * 5, phi: st.phi, w: st.w, color: C.a(), name: 'A', size: 6 + st.m * 8 }]
+      ? [{ r: st.r * PXCM, phi: st.phi, w: st.w, color: C.a(), name: 'A', size: 6 + st.m * 8 }]
       : [{ r: 100, phi: st.phi1 ?? 0, w: st.w1, color: C.a(), name: 'A1', size: 9 }, { r: 160, phi: (st.phi2 ?? 0) + 2, w: st.w2, color: C.b(), name: 'A2', size: 9 }];
     for (const it of items) {
       ctx.save(); ctx.strokeStyle = cssVar('--muted'); ctx.setLineDash([4, 5]); ctx.lineWidth = 1.2;
@@ -177,10 +178,18 @@ function drawParticle(ctx, st) {
       ctx.fillStyle = it.color; ctx.beginPath(); ctx.arc(px, py, it.size, 0, TAU); ctx.fill();
       label(ctx, it.name, px + 14 * Math.cos(-it.phi), py + 14 * Math.sin(-it.phi) + 2, { size: 12, weight: 800, color: it.color });
       // velocity (tangent), in the sense of the motion
-      const L = Math.sign(it.w) * Math.min(90, 12 + Math.abs(it.w) * 7);
+      // v = r θ′, drawn to scale: its length grows with the radius r and with θ′
+      const L = it.w * (it.r / PXCM / 100) * VSC;
       if (it.w !== 0) vec(ctx, px, py, px + L * Math.sin(-it.phi), py - L * Math.cos(-it.phi), it.color, 'v');
     }
-    if (st.mode === 'particle') label(ctx, 'r', cx + (st.r * 5) / 2 * Math.cos(-st.phi) + 10, cy + (st.r * 5) / 2 * Math.sin(-st.phi) - 10, { size: 13, weight: 800 });
+    if (st.mode === 'particle') label(ctx, 'r', cx + (st.r * PXCM) / 2 * Math.cos(-st.phi) + 10, cy + (st.r * PXCM) / 2 * Math.sin(-st.phi) - 10, { size: 13, weight: 800 });
+    // scale of the velocities
+    ctx.strokeStyle = cssVar('--text'); ctx.fillStyle = cssVar('--text'); ctx.lineWidth = 2;
+    const sy = HEIGHTS.particle - 20;
+    label(ctx, t('p.vScale'), 470, sy, { size: 12, weight: 700, align: 'right' });
+    ctx.strokeStyle = cssVar('--text'); ctx.fillStyle = cssVar('--text'); ctx.lineWidth = 2;
+    arrow(ctx, 478, sy, 478 + VSC, sy, 7);
+    label(ctx, '1 m/s', 478 + VSC + 6, sy, { size: 12, weight: 700, align: 'left' });
   } else {
     const R = 40 + st.hr * 4;
     ctx.strokeStyle = cssVar('--metal'); ctx.lineWidth = 8;
@@ -393,7 +402,7 @@ function updateParticle() {
   const st = S.particle;
   const rows = st.rows.filter((r) => r.mode === st.mode);
   if (st.mode === 'particle') {
-    measRows(ui.dl, [[t('m.m'), qty(st.m, 1, 'kg')], [t('m.r'), qty(st.r, 0, 'cm')], [t('m.w'), qty(st.w, 0, 'rad/s')]]);
+    measRows(ui.dl, [[t('m.m'), qty(st.m, 1, 'kg')], [t('m.r'), qty(st.r, 0, 'cm')], [t('m.w'), qty(st.w, 0, 'rad/s')], [t('m.v'), qty(Math.abs(st.w) * st.r / 100, 2, 'm/s')]]);
     renderTable(st, rows, ['col.m', 'col.r', 'col.w', 'col.I', 'col.sigma'], (r) => {
       const I = r.m * (r.r / 100) ** 2, s = I * r.w;
       return el('tr', {}, [td(num(r.m, 1)), td(num(r.r / 100, 2)), td(num(r.w, 0)),

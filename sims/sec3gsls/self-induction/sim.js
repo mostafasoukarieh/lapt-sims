@@ -229,7 +229,7 @@ function scopeI(st, tt) {
   return u < h ? { v: EX2.U, i: I + (i0 - I) * Math.exp(-u / tau) } : { v: 0, i: ih * Math.exp(-(u - h) / tau) };
 }
 function drawScopeTab(ctx, st) {
-  // circuit: L.F.G. — A — coil (L, r′) — B — resistor r — C
+  // circuit: low-frequency generator — A — coil (L, r′) — B — resistor r — C
   const g = drawLFG(ctx, 20, 20, 140, { name: t('sc.lfg'), display: `${num(st.f, 0)} Hz`, shape: 'square' }) || {};
   void g;
   ctx.strokeStyle = C.ink(); ctx.fillStyle = C.ink(); ctx.lineWidth = 2;

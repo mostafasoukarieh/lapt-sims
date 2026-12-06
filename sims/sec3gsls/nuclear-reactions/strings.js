@@ -2,7 +2,7 @@
 export default {
   en: {
     title: 'Nuclear reactions',
-    'ref.conservation': 'Chapter 20: Nuclear reactions · 20.1 Nuclear reactions · 20.2 Conservation of energy · Application 20.1 · first transmutations (20.3) · pages 336–339',
+    'ref.conservation': 'Chapter 20: Nuclear reactions · 20.1 Nuclear reactions · 20.2 Conservation of energy · Application 20.1 · first provoked nuclear reactions (20.3) · pages 336–339',
     'ref.fission': 'Chapter 20: Nuclear reactions · 20.3 Nuclear fission, mechanism and energy · Figure 20.2 · pages 339–340',
     'ref.chain': 'Chapter 20: Nuclear reactions · 20.3 Chain reaction · Figure 20.3 · page 341',
     'ref.fusion': 'Chapter 20: Nuclear reactions · 20.4 Nuclear fusion · pages 341–343',
@@ -185,7 +185,7 @@ export default {
       ['Energy liberated?', 'Δm = 6.04 × 10⁻³ u, ΔE = 6.04 × 10⁻³ × 931.5 ≈ 5.63 MeV.'],
       ['Energy of the γ ray?', 'ΔE = Ek(Np) + Ek(α) + E(γ): E(γ) = 5.63 − 0.093 − 5.5 = 0.037 MeV.'],
     ],
-    'act.conservation.trans.goal': 'Complete the first provoked nuclear reactions (transmutations) with the conservation of A and Z.',
+    'act.conservation.trans.goal': 'Complete the first provoked nuclear reactions with the conservation of A and Z.',
     'act.conservation.trans.steps': [
       'Choose Rutherford 1919, bombard, record and find A and Z of the nucleus produced.',
       'Choose Joliot-Curie 1934, bombard, record and find the nucleus produced.',
@@ -193,7 +193,7 @@ export default {
     'act.conservation.trans.questions': [
       ['What nucleus does Rutherford obtain from nitrogen?', '¹⁴₇N + ⁴₂He → ¹⁷₈O + ¹₁H: oxygen 17 and a proton.'],
       ['Why is the Joliot-Curie reaction important?', 'It produced for the first time an artificial radioactive nuclide, ³⁰P, a β⁺ emitter.'],
-      ['How does a nuclear reaction differ from a chemical reaction?', 'It is a transmutation of the nucleus; a chemical reaction involves only the electrons of the atoms.'],
+      ['How does a nuclear reaction differ from a chemical reaction?', 'It changes the nuclei (new elements are formed); a chemical reaction involves only the electrons of the atoms.'],
     ],
     'act.fission.goal': 'Know the principle of nuclear fission (20.3).',
     'act.fission.steps': [
@@ -261,13 +261,13 @@ export default {
     ],
     'info.assumptions': [
       'Nuclei and particles drawn not to scale; the animations are slowed down.',
-      'The book calls Rutherford’s reaction of 1919 “the first fission”; it is a transmutation (the first provoked nuclear reaction).',
+      'The book calls Rutherford’s reaction of 1919 “the first fission”; here it is called the first provoked nuclear reaction (nuclear interaction), since the nitrogen nucleus is not split into two medium nuclei.',
     ],
   },
 
   fr: {
     title: 'Réactions nucléaires provoquées',
-    'ref.conservation': 'Chapitre 20 : Réactions nucléaires provoquées · 20.1 Réactions nucléaires · 20.2 Conservation de l’énergie · Application 20.1 · premières transmutations (20.3) · pages 336–339',
+    'ref.conservation': 'Chapitre 20 : Réactions nucléaires provoquées · 20.1 Réactions nucléaires · 20.2 Conservation de l’énergie · Application 20.1 · premières réactions nucléaires provoquées (20.3) · pages 336–339',
     'ref.fission': 'Chapitre 20 : Réactions nucléaires provoquées · 20.3 Fission nucléaire, mécanisme et énergie · Figure 20.2 · pages 339–340',
     'ref.chain': 'Chapitre 20 : Réactions nucléaires provoquées · 20.3 Réaction en chaîne · Figure 20.3 · page 341',
     'ref.fusion': 'Chapitre 20 : Réactions nucléaires provoquées · 20.4 Fusion nucléaire · pages 341–343',
@@ -346,9 +346,9 @@ export default {
     'fi.fastN': 'neutron rapide',
     'fi.noCapture': 'Un neutron rapide n’est pas capturé : pas de fission (il doit être ralenti dans un modérateur).',
     'fi.excited': 'noyau excité : déformé comme une goutte liquide (moins de 10⁻¹² s)',
-    'fi.energyNote': 'EL/A : environ 7,6 MeV pour ²³⁵U, environ 8,5 MeV pour les fragments → environ 200 MeV par fission',
-    'm.EBU': 'EL / A de ²³⁵U',
-    'm.EBf': 'EL / A des fragments',
+    'fi.energyNote': 'EB/A : environ 7,6 MeV pour ²³⁵U, environ 8,5 MeV pour les fragments → environ 200 MeV par fission',
+    'm.EBU': 'EB / A de ²³⁵U',
+    'm.EBf': 'EB / A des fragments',
     'col.fission': 'fragments',
     'col.nn': 'neutrons émis',
     'col.Ef': 'E (MeV)',
@@ -443,7 +443,7 @@ export default {
       ['Énergie libérée ?', 'Δm = 6,04 × 10⁻³ u, ΔE = 6,04 × 10⁻³ × 931,5 ≈ 5,63 MeV.'],
       ['Énergie du rayon γ ?', 'ΔE = Ec(Np) + Ec(α) + E(γ) : E(γ) = 5,63 − 0,093 − 5,5 = 0,037 MeV.'],
     ],
-    'act.conservation.trans.goal': 'Compléter les premières réactions nucléaires provoquées (transmutations) avec la conservation de A et de Z.',
+    'act.conservation.trans.goal': 'Compléter les premières réactions nucléaires provoquées avec la conservation de A et de Z.',
     'act.conservation.trans.steps': [
       'Choisissez Rutherford 1919, bombardez, notez et trouvez A et Z du noyau produit.',
       'Choisissez Joliot-Curie 1934, bombardez, notez et trouvez le noyau produit.',
@@ -451,7 +451,7 @@ export default {
     'act.conservation.trans.questions': [
       ['Quel noyau Rutherford obtient-il à partir de l’azote ?', '¹⁴₇N + ⁴₂He → ¹⁷₈O + ¹₁H : l’oxygène 17 et un proton.'],
       ['Pourquoi la réaction des Joliot-Curie est-elle importante ?', 'Elle a produit pour la première fois un nucléide radioactif artificiel, ³⁰P, émetteur β⁺.'],
-      ['En quoi une réaction nucléaire diffère-t-elle d’une réaction chimique ?', 'C’est une transmutation du noyau ; une réaction chimique ne fait intervenir que les électrons des atomes.'],
+      ['En quoi une réaction nucléaire diffère-t-elle d’une réaction chimique ?', 'Elle modifie les noyaux (de nouveaux éléments se forment) ; une réaction chimique ne fait intervenir que les électrons des atomes.'],
     ],
     'act.fission.goal': 'Connaître le principe de la fission nucléaire (20.3).',
     'act.fission.steps': [
@@ -462,7 +462,7 @@ export default {
     'act.fission.questions': [
       ['Quel neutron provoque la fission de ²³⁵U ?', 'Un neutron lent (thermique), qui est capturé : ²³⁶U* se forme.'],
       ['Pourquoi le noyau déformé se divise-t-il ?', 'La déformation diminue l’interaction forte (courte portée) ; la répulsion électrostatique devient prépondérante.'],
-      ['Pourquoi de l’énergie est-elle libérée ?', 'Les fragments sont plus fortement liés (EL/A ≈ 8,5 MeV) que ²³⁵U (≈ 7,6 MeV) : environ 200 MeV par fission.'],
+      ['Pourquoi de l’énergie est-elle libérée ?', 'Les fragments sont plus fortement liés (EB/A ≈ 8,5 MeV) que ²³⁵U (≈ 7,6 MeV) : environ 200 MeV par fission.'],
       ['Peut-on considérer la désintégration radioactive comme une fission ?', 'Non : elle est spontanée et n’émet qu’une petite particule (α, β) ; la fission est provoquée et donne deux noyaux de masses comparables.'],
     ],
     'act.chain.goal': 'Expliquer la réaction en chaîne (20.3).',
@@ -513,12 +513,12 @@ export default {
     'info.book': 'Physique, enseignement secondaire, troisième année, séries SG et SV — Chapitre 20 : Réactions nucléaires provoquées (cartes).',
     'info.model': [
       'Conservation de A, de Z et de l’énergie totale ; E = Δm c² avec 1 u = 931,5 MeV/c².',
-      'Valeurs du livre : application 20.1 (²⁴¹Am 241,00460 u, ²³⁷Np 236,99705 u, α 4,00151 u, Ec(Np) 0,093 MeV, Ec(α) 5,5 MeV) ; EL/A 7,6 et 8,5 MeV ; 200 MeV par fission ; 0,1 MeV et 10⁸ K pour la fusion ; périodes des déchets ; FQ = 1, 10, 20.',
+      'Valeurs du livre : application 20.1 (²⁴¹Am 241,00460 u, ²³⁷Np 236,99705 u, α 4,00151 u, Ec(Np) 0,093 MeV, Ec(α) 5,5 MeV) ; EB/A 7,6 et 8,5 MeV ; 200 MeV par fission ; 0,1 MeV et 10⁸ K pour la fusion ; périodes des déchets ; FQ = 1, 10, 20.',
       'Valeurs choisies pour la simulation : masses de ²H (2,01355 u) et ³H (3,01550 u) d’après les tables ; fusion dessinée possible au-delà de 5 × 10⁷ K ; la réaction en chaîne utilise en moyenne k neutrons par fission.',
     ],
     'info.assumptions': [
       'Noyaux et particules non dessinés à l’échelle ; les animations sont ralenties.',
-      'Le livre appelle la réaction de Rutherford de 1919 « la première fission » ; c’est une transmutation (la première réaction nucléaire provoquée).',
+      'Le livre appelle la réaction de Rutherford de 1919 « la première fission » ; elle est appelée ici la première réaction nucléaire provoquée (interaction nucléaire), car le noyau d’azote ne se casse pas en deux noyaux moyens.',
     ],
   },
 };

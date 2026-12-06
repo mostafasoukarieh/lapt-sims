@@ -41,7 +41,7 @@ export default {
     'm.i2': 'Current i₂ in A₂',
 
     // ---------- Tab 2 ----------
-    'sc.lfg': 'L.F.G.',
+    'sc.lfg': 'low-frequency generator',
     'sc.coil': 'coil of 300 turns (L, r′)',
     'sc.v': 'v',
     'sc.ch1': 'channel 1:',
@@ -51,7 +51,7 @@ export default {
     'vb.05': '0.5 ms/div',
     'vb.1': '1 ms/div',
     'vb.2': '2 ms/div',
-    'hint.scope': 'The L.F.G. gives a square signal 0 V / 2 V. Channel 1 shows vAC across the L.F.G., channel 2 shows vBC = r i across the resistor: it is the image of the current i. Sensitivity 1 V/div for both channels.',
+    'hint.scope': 'The low-frequency generator gives a square signal 0 V / 2 V. Channel 1 shows vAC across the low-frequency generator, channel 2 shows vBC = r i across the resistor: it is the image of the current i. Sensitivity 1 V/div for both channels.',
     'm.coil': 'Coil',
     'm.r': 'Resistor r',
     'm.T': 'Period of the signal',

@@ -121,11 +121,11 @@ function drawWave(ctx, st) {
   void r;
 }
 
-/* ---------- Tab 2: resistor, coil, capacitor (Exp. 10.1–10.3) ---------- */
+/* ---------- Tab 2: resistor, coil, capacitor (Exp. 10.1, 10.2, 10.4) ---------- */
 function drawElements(ctx, st) {
   const w = TAU * st.f, T = 1 / st.f, z = elZ(st), Im = st.Vm / zMod(z);
   const phEl = Math.atan2(z.im, z.re); // v(element) leads i by phEl
-  // circuit: L.F.G. — A — element — M — R — B (channel 2 inverted shows R i)
+  // circuit: low-frequency generator — A — element — M — R — B (channel 2 inverted shows R i)
   drawLFG(ctx, 20, 20, 140, { name: t('lfg'), display: `${num(st.f, 0)} Hz`, shape: 'sine' });
   line(ctx, [[160, 50], [230, 50]]);
   if (st.el === 'R') symRes(ctx, 230, 320, 50); else if (st.el === 'coil') symCoil(ctx, 230, 320, 50); else symCap(ctx, 230, 320, 50);

@@ -165,11 +165,16 @@ function stepTrack(st, dt) {
       const a = trackAfter(st);
       st.u1 = a.a; st.u2 = a.b; st.hit = true;
     }
+    // a glider that reaches an end of the track is stopped by the end stop (its velocity becomes 0);
+    // the other one keeps moving, so the motion seen always matches the velocity shown
     const lo = TRACK.w / 2 + 0.02, hi = TRACK.L - TRACK.w / 2 - 0.02;
-    if (st.x1 < lo || st.x2 > hi || st.x1 > hi || st.x2 < lo || (st.hit && Math.abs(st.u1) + Math.abs(st.u2) < 1e-6)) {
-      st.x1 = clamp(st.x1, lo, hi); st.x2 = clamp(st.x2, lo, hi);
-      st.run = false; st.done = true; break;
+    if (st.x1 < lo || st.x1 > hi) { st.x1 = clamp(st.x1, lo, hi); st.u1 = 0; if (st.type === 'stick' && st.hit) st.u2 = 0; }
+    if (st.x2 < lo || st.x2 > hi) { st.x2 = clamp(st.x2, lo, hi); st.u2 = 0; if (st.type === 'stick' && st.hit) st.u1 = 0; }
+    if (st.x2 - st.x1 < TRACK.w && st.hit) { // never overlap after the collision
+      if (st.u1 === 0) st.x2 = st.x1 + TRACK.w; else if (st.u2 === 0) st.x1 = st.x2 - TRACK.w;
+      if (st.u1 - st.u2 > 0) { const v = st.u1 === 0 ? 0 : st.u2; st.u1 = st.u2 = v; }
     }
+    if (Math.abs(st.u1) + Math.abs(st.u2) < 1e-6) { st.run = false; st.done = true; break; }
   }
 }
 

@@ -18,8 +18,8 @@ const HEIGHTS = { hallwachs: 420, threshold: 420, einstein: 430, duality: 420 };
 const H = 6.6e-34, C0 = 3e8, E1 = 1.6e-19, ME = 9.1e-31;
 // Table 16.1: threshold wavelengths (µm); Table 16.2: work functions (eV)
 const T161 = { Cs: 0.66, K: 0.55, Ca: 0.45, Zn: 0.37, Cu: 0.29, Ag: 0.27, Pt: 0.19 };
-// Rb left out: its value is not legible the same way in the two books (2.13 / 2,18).
-const T162 = { Li: 2.39, Cs: 1.89, K: 2.15, Na: 2.27, Zn: 4.31, X: 3.4, Wt: 4.5 }; // X: metal of Application 16.2; Wt: tungsten (exercise)
+// Rb: 2.13 eV (book value confirmed by Nabil Karout)
+const T162 = { Li: 2.39, Cs: 1.89, K: 2.15, Rb: 2.13, Na: 2.27, Zn: 4.31, X: 3.4, Wt: 4.5 }; // X: metal of Application 16.2; Wt: tungsten (exercise)
 const eV = (nm) => (H * C0) / (nm * 1e-9) / E1 + 1e-9; // + 1e-9: 4.125 shown as 4.13, as in the book
 
 function initialState(tab) {

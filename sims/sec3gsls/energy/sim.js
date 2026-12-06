@@ -72,13 +72,13 @@ function consE(st) {
     return { Ek, Ep, Em: Ek + Ep, dU: E0 - (Ek + Ep), E0 };
   }
   // rocket (illustrative units): Em rises, ΔU falls by the same amount
-  const Ek = 0.5 * st.v * st.v / 200, Ep = st.z / 40;
+  const Ek = (0.5 * st.v * st.v) / 1200, Ep = st.z / 80; // at the end (600 m): Ek = Ep = 7.5 units, within the bar scale
   return { Ek, Ep, Em: Ek + Ep, dU: -(Ek + Ep), E0: 0 };
 }
 function resetCons(st) {
   Object.assign(st, { run: false, done: false, open: false, tOpen: 0, vL: PARA.vClosed });
   if (st.mode === 'fall') { st.z = FALL.z0; st.v = 0; }
-  else if (st.mode === 'parachute') { st.z = PARA.z0; st.v = PARA.v0; }
+  else if (st.mode === 'parachute') { st.z = PARA.z0; st.v = PARA.v0; st.vx = PARA.v0; st.vz = 0; st.xh = 0; st.t = 0; st.trail = [[0, PARA.z0]]; }
   else { st.z = 0; st.v = 0; }
 }
 
@@ -146,13 +146,18 @@ function stepCons(st, dt) {
     if (st.z <= 0) { st.z = 0; st.done = true; st.run = false; }
   } else if (st.mode === 'parachute') {
     const n = 20, h = (dt * (st.open ? 8 : 4)) / n; // time ×4, then ×8 once the parachute is open
+    // the parachutist leaves the airplane with its horizontal velocity (270 km/h); air resistance ∝ v², opposite to v
     for (let i = 0; i < n; i++) {
       if (!st.open && st.z < 300) st.open = true; // the parachute opens by itself at 300 m
       if (st.open) { st.tOpen += h; st.vL = PARA.vOpen + (PARA.vClosed - PARA.vOpen) * Math.exp(-st.tOpen / 1.5); }
-      st.v += g * (1 - (st.v * st.v) / (st.vL * st.vL)) * h;
-      st.z -= st.v * h;
-      if (st.z <= 0) { st.z = 0; st.v = PARA.vOpen; st.done = true; st.run = false; break; }
+      const k = g / (st.vL * st.vL), v = Math.hypot(st.vx, st.vz);
+      st.vx -= k * v * st.vx * h; st.vz += (g - k * v * st.vz) * h;
+      st.xh += st.vx * h; st.z -= st.vz * h; st.t += h;
+      st.v = Math.hypot(st.vx, st.vz);
+      if (st.z <= 0) { st.z = 0; st.v = PARA.vOpen; st.vx = 0; st.vz = PARA.vOpen; st.done = true; st.run = false; break; }
     }
+    const last = st.trail[st.trail.length - 1];
+    if (Math.hypot(st.xh - last[0], st.z - last[1]) > 15) st.trail.push([st.xh, st.z]);
   } else {
     const h = dt;
     st.v += 15 * h; st.z += st.v * h;
@@ -328,7 +333,7 @@ function drawElastic(ctx, st) {
     label(ctx, 'I', xi, SP.y + 22, { size: 14, weight: 800 });
     ctx.fillStyle = cssVar('--skin'); roundRect(ctx, xi + 8, SP.y - 14, 38, 28, 10); ctx.fill();
     ctx.strokeStyle = cssVar('--text'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xi, SP.y); ctx.lineTo(xi + 10, SP.y); ctx.stroke();
-    // x and the tension F of the spring on I (restoring force), scale 1 cm ↔ 100 N
+    // x and the tension F of the spring on I (restoring force), scale 100 N ↔ 25 px
     const F = K_SPRING * st.x; // N, algebraic (positive when stretched)
     if (Math.abs(st.x) > 0.001) {
       ctx.strokeStyle = cssVar('--text'); ctx.fillStyle = cssVar('--text'); ctx.lineWidth = 1.5;
@@ -471,7 +476,18 @@ function drawConservation(ctx, st) {
       ctx.fillStyle = cssVar('--s3'); ctx.beginPath(); ctx.arc(220, y - 10, 10, 0, TAU); ctx.fill();
       if (st.v > 0.2) vec(ctx, 236, y - 10, 236, y - 10 + st.v * 3, C.Ek(), 'v');
     } else {
-      const x = 230;
+      // same scale horizontally and vertically; the airplane keeps flying at 270 km/h
+      const sc = (bottom - top) / PARA.z0, X0 = 90, x = X0 + (st.xh || 0) * sc;
+      const xp = X0 + PARA.v0 * (st.t || 0) * sc;
+      if (xp < 400) {
+        ctx.fillStyle = cssVar('--silver'); ctx.strokeStyle = cssVar('--glass-stroke'); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(xp, top - 4, 22, 6, 0, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xp - 4, top - 4); ctx.lineTo(xp - 12, top + 8); ctx.lineTo(xp + 2, top - 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xp - 18, top - 4); ctx.lineTo(xp - 24, top - 14); ctx.lineTo(xp - 14, top - 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.strokeStyle = cssVar('--muted'); ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2; ctx.beginPath();
+      (st.trail || []).forEach(([tx, tz], i) => { const px = X0 + tx * sc, py = bottom - (tz / PARA.z0) * (bottom - top); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+      ctx.lineTo(x, y); ctx.stroke(); ctx.setLineDash([]);
       if (st.open) {
         const r = 34 * Math.min(1, 0.3 + st.tOpen / 2);
         ctx.fillStyle = cssVar('--accent'); ctx.beginPath(); ctx.arc(x, y - 60, r, Math.PI, 0); ctx.closePath(); ctx.fill();
@@ -481,7 +497,7 @@ function drawConservation(ctx, st) {
       ctx.fillStyle = cssVar('--brand-navy');
       ctx.beginPath(); ctx.arc(x, y - 22, 6, 0, TAU); ctx.fill();
       ctx.fillRect(x - 4, y - 16, 8, 14);
-      if (st.v > 0.2) vec(ctx, x + 18, y - 12, x + 18, y - 12 + Math.min(110, st.v * 1.4), C.Ek(), 'v');
+      if (st.v > 0.2) { const L = Math.min(110, st.v * 1.4) / st.v, vx = st.done ? 0 : st.vx ?? 0, vz = st.done ? st.v : st.vz ?? st.v; vec(ctx, x + 12, y - 12, x + 12 + vx * L, y - 12 + vz * L, C.Ek(), 'v'); }
     }
   } else {
     // rocket taking off
@@ -537,7 +553,7 @@ function moveDrag(p) {
     for (const zs of [GRAV.zA, 0, GRAV.zB]) if (Math.abs(z - zs) < 1) z = zs;
     S.gravity.z = z;
   } else if (drag === 'I') {
-    S.elastic.x = clamp(Math.round(((p.x - SP.x0) / SP.pxPerCm) * 2) / 2, -10, 25) / 100;
+    S.elastic.x = clamp(Math.round(((p.x - SP.x0) / SP.pxPerCm) * 2) / 2, -25, 25) / 100;
   } else if (drag === 'dart') {
     S.elastic.dx = clamp(Math.round(((260 - p.x + 30) / 10) * 2) / 2, 0, 6) / 100;
   }

@@ -18,7 +18,7 @@ const HEIGHTS = { conservation: 420, fission: 420, chain: 440, fusion: 420, wast
 const U_MEV = 931.5;
 // Application 20.1 (book)
 const AM = { mAm: 241.00460, mNp: 236.99705, mA: 4.00151, ekNp: 0.093, ekA: 5.5 };
-// first transmutations (20.3): projectile + target → product + particle
+// first provoked nuclear reactions (20.3): projectile + target → product + particle
 const TRANS = {
   ruth: { target: [7, 14], proj: [2, 4], prod: [8, 17], out: [1, 1], outKey: 'p' },
   joliot: { target: [13, 27], proj: [2, 4], prod: [15, 30], out: [0, 1], outKey: 'n' },
@@ -124,7 +124,7 @@ function draw() {
   ({ conservation: drawConservation, fission: drawFission, chain: drawChain, fusion: drawFusion, waste: drawWaste, dose: drawDose })[tab](ctx, S[tab]);
 }
 
-/* ---------- Card 1: conservation laws, Application 20.1, first transmutations ---------- */
+/* ---------- Card 1: conservation laws, Application 20.1, first provoked nuclear reactions ---------- */
 function drawConservation(ctx, st) {
   rule(ctx, 'co.rule');
   const a = st.anim;

@@ -68,7 +68,7 @@ export default {
     // ---------- Tab 3 ----------
     'ctl.metal2': 'Metal (work function W0)',
     'sym.Ek': 'Ek',
-    'me.Cs': 'Cs', 'me.K': 'K', 'me.Ca': 'Ca', 'me.Zn': 'Zn', 'me.Cu': 'Cu', 'me.Ag': 'Ag', 'me.Pt': 'Pt',
+    'me.Cs': 'Cs', 'me.K': 'K', 'me.Rb': 'Rb', 'me.Ca': 'Ca', 'me.Zn': 'Zn', 'me.Cu': 'Cu', 'me.Ag': 'Ag', 'me.Pt': 'Pt',
     'me.Li': 'Li', 'me.Na': 'Na',
     'me.X': 'Appl. 16.2',
     'me.Wt': 'tungsten',
@@ -189,7 +189,6 @@ export default {
     ],
     'info.assumptions': [
       'Clean metal surface in vacuum; the photon is absorbed by one electron (exchange one to one).',
-      'Rubidium (Table 16.2) is not offered: its value is not read the same way in the English and French books.',
     ],
   },
 
@@ -257,7 +256,7 @@ export default {
 
     'ctl.metal2': 'Métal (travail d’extraction W0)',
     'sym.Ek': 'Ec',
-    'me.Cs': 'Cs', 'me.K': 'K', 'me.Ca': 'Ca', 'me.Zn': 'Zn', 'me.Cu': 'Cu', 'me.Ag': 'Ag', 'me.Pt': 'Pt',
+    'me.Cs': 'Cs', 'me.K': 'K', 'me.Rb': 'Rb', 'me.Ca': 'Ca', 'me.Zn': 'Zn', 'me.Cu': 'Cu', 'me.Ag': 'Ag', 'me.Pt': 'Pt',
     'me.Li': 'Li', 'me.Na': 'Na',
     'me.X': 'appl. 16.2',
     'me.Wt': 'tungstène',
@@ -375,7 +374,6 @@ export default {
     ],
     'info.assumptions': [
       'Surface métallique propre dans le vide ; le photon est absorbé par un seul électron (échange individuel).',
-      'Le rubidium (tableau 16.2) n’est pas proposé : sa valeur ne se lit pas de la même façon dans les livres anglais et français.',
     ],
   },
 };

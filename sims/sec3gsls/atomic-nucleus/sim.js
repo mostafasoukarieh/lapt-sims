@@ -188,11 +188,15 @@ function drawBinding(ctx, st) {
   const gx = 290, gy = 80, gw = 290, gh = 250, X = (a) => gx + (a / 250) * gw, Y = (e) => gy + gh - (e / 10) * gh;
   ink(ctx, 1.2); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
   for (let e = 0; e <= 10; e += 2) { label(ctx, String(e), gx - 6, Y(e), { size: 10, weight: 600, align: 'right', halo: false }); ctx.strokeStyle = 'rgba(127,127,127,0.18)'; ctx.beginPath(); ctx.moveTo(gx, Y(e)); ctx.lineTo(gx + gw, Y(e)); ctx.stroke(); }
-  for (let a = 0; a <= 250; a += 50) label(ctx, String(a), X(a), gy + gh + 12, { size: 10, weight: 600, halo: false });
+  for (let a = 0; a <= 250; a += 10) { // grid: a line every 50, a tick every 10
+    ctx.strokeStyle = a % 50 ? cssVar('--text') : 'rgba(127,127,127,0.18)'; ctx.lineWidth = 1;
+    ctx.beginPath(); if (a % 50) { ctx.moveTo(X(a), gy + gh); ctx.lineTo(X(a), gy + gh - 4); } else { ctx.moveTo(X(a), gy); ctx.lineTo(X(a), gy + gh + 4); } ctx.stroke();
+    if (!(a % 50)) label(ctx, String(a), X(a), gy + gh + 12, { size: 10, weight: 600, halo: false });
+  }
   label(ctx, t('bi.yAxis'), gx, gy - 12, { size: 10, weight: 800, align: 'left', halo: false });
   label(ctx, 'A', gx + gw, gy + gh + 26, { size: 11, weight: 800, align: 'right', halo: false });
   ctx.strokeStyle = cssVar('--s4'); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(gx, Y(8)); ctx.lineTo(gx + gw, Y(8)); ctx.stroke(); ctx.setLineDash([]);
-  for (const a of [20, 190]) { ctx.strokeStyle = 'rgba(127,127,127,0.5)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(X(a), gy); ctx.lineTo(X(a), gy + gh); ctx.stroke(); ctx.setLineDash([]); }
+  for (const a of [20, 190]) { ctx.strokeStyle = 'rgba(127,127,127,0.7)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(X(a), gy); ctx.lineTo(X(a), gy + gh); ctx.stroke(); ctx.setLineDash([]); label(ctx, `A = ${a}`, X(a) + 3, gy + gh - 40, { size: 10, weight: 800, align: 'left' }); }
   ctx.strokeStyle = cssVar('--s1'); ctx.lineWidth = 2; ctx.beginPath();
   for (let a = 12; a <= 250; a += 2) { const y = Y(semf(a)); if (a === 12) ctx.moveTo(X(a), y); else ctx.lineTo(X(a), y); }
   ctx.stroke();

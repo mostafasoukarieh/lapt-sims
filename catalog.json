@@ -2001,8 +2001,8 @@
       "fr": "Réactions nucléaires provoquées"
     },
     "summary": {
-      "en": "Cards: conservation laws and first transmutations, fission of uranium 235, chain reaction, fusion, nuclear waste, absorbed and equivalent doses.",
-      "fr": "Cartes : lois de conservation et premières transmutations, fission de l’uranium 235, réaction en chaîne, fusion, déchets nucléaires, dose absorbée et équivalent de dose."
+      "en": "Cards: conservation laws and first provoked nuclear reactions, fission of uranium 235, chain reaction, fusion, nuclear waste, absorbed and equivalent doses.",
+      "fr": "Cartes : lois de conservation et premières réactions nucléaires provoquées, fission de l’uranium 235, réaction en chaîne, fusion, déchets nucléaires, dose absorbée et équivalent de dose."
     },
     "path": "sims/sec3gsls/nuclear-reactions/",
     "thumb": "sims/sec3gsls/nuclear-reactions/thumb.png",
