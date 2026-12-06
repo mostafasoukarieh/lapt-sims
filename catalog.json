@@ -1335,6 +1335,32 @@
     "status": "draft"
   },
   {
+    "id": "wave-reflection-refraction",
+    "grade": "sec1",
+    "grades": [
+      "sec1"
+    ],
+    "chapter": {
+      "en": "Chapter 8 — Reflection and refraction of waves",
+      "fr": "Chapitre 8 — Réflexion et réfraction des ondes"
+    },
+    "book": {
+      "en": "Wavefronts, Experiments 8.1 to 8.3, Table 8.1, Example 8.1, Problems 1 to 7 · pages 102–108",
+      "fr": "Fronts d’onde, expériences 8.1 à 8.3, tableau 8.1, exemple 8.1, problèmes 1 à 7 · pages 102–108"
+    },
+    "title": {
+      "en": "Reflection and refraction of waves",
+      "fr": "Réflexion et réfraction des ondes"
+    },
+    "summary": {
+      "en": "Ripple tank: circular and plane wavefronts and rays; reflection on a plane obstacle at any angle (S and its image S′); refraction at the edge of a plate (deep and shallow water) with λ measured on a ruler; index of refraction n = c / v of the media of Table 8.1.",
+      "fr": "Cuve à ondes : fronts d’onde circulaires et rectilignes et rayons d’onde ; réflexion sur un obstacle plan incliné (S et son image S′) ; réfraction au bord d’une plaque (eau profonde et peu profonde) avec λ mesurée sur une règle ; indice de réfraction n = c / v des milieux du tableau 8.1."
+    },
+    "path": "sims/sec1/wave-reflection-refraction/",
+    "thumb": "sims/sec1/wave-reflection-refraction/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "periodic-motion-waves",
     "grade": "sec2s",
     "grades": [
