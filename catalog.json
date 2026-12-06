@@ -1621,6 +1621,32 @@
     "status": "draft"
   },
   {
+    "id": "capacitors",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 16 — Capacitors",
+      "fr": "Chapitre 16 — Condensateurs"
+    },
+    "book": {
+      "en": "Sections 16.1 to 16.9, Experiments 16.1–16.3, Examples 16.1–16.4, Exercises 1–26 · pages 242–260",
+      "fr": "Parties 16.1 à 16.9, expériences 16.1, 16.2 et 16.5, exemples 16.1–16.4, exercices 1–26 · pages 242–260"
+    },
+    "title": {
+      "en": "Capacitors",
+      "fr": "Condensateurs"
+    },
+    "summary": {
+      "en": "Charging and discharging with a galvanometer and a voltmeter; capacitance from Q against V; parallel plate capacitor, dielectrics and breakdown; energy flashed in a lamp; time constant RC on the oscilloscope; series, parallel and mixed groupings.",
+      "fr": "Charge et décharge avec un galvanomètre et un voltmètre ; capacité à partir de Q en fonction de U ; condensateur plan, diélectriques et claquage ; énergie libérée dans une lampe ; constante de temps RC à l’oscilloscope ; groupements en série, en parallèle et mixtes."
+    },
+    "path": "sims/sec2s/capacitors/",
+    "thumb": "sims/sec2s/capacitors/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
