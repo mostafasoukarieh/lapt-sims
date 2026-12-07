@@ -1725,6 +1725,32 @@
     "status": "draft"
   },
   {
+    "id": "current-magnetic-field",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 18 — Magnetic field created by an electric current",
+      "fr": "Chapitre 18 — Champ magnétique créé par un courant électrique"
+    },
+    "book": {
+      "en": "Sections 18.1 to 18.7, Experiments 18.1–18.2, Examples 18.1–18.2, Exercises 1–18 · pages 273–287",
+      "fr": "Parties 18.1 à 18.7, expériences 18.1–18.2, exemples 18.1–18.2, exercices 1–18 · pages 273–287"
+    },
+    "title": {
+      "en": "Magnetic field of a current",
+      "fr": "Champ magnétique d’un courant"
+    },
+    "summary": {
+      "en": "Oersted’s experiment; the field of a straight wire (iron filings, Ampère’s rule, teslameter, two parallel wires); loop and flat coil; solenoid with its uniform field and compass exercises; Helmholtz coils; north and south faces, coil–magnet interactions and the electromagnet.",
+      "fr": "Expérience d’Oersted ; champ d’un fil rectiligne (limaille, bonhomme d’Ampère, teslamètre, deux fils parallèles) ; spire et bobine plate ; solénoïde, son champ uniforme et les exercices avec une boussole ; bobines de Helmholtz ; faces nord et sud, interactions bobine–aimant et électroaimant."
+    },
+    "path": "sims/sec2s/current-magnetic-field/",
+    "thumb": "sims/sec2s/current-magnetic-field/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
