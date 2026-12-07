@@ -1387,6 +1387,32 @@
     "status": "draft"
   },
   {
+    "id": "refraction-of-light",
+    "grade": "sec1",
+    "grades": [
+      "sec1"
+    ],
+    "chapter": {
+      "en": "Chapter 11 — Refraction of light",
+      "fr": "Chapitre 11 — Réfraction de la lumière"
+    },
+    "book": {
+      "en": "Experiments 11.1 to 11.5, Table 11.1, Example 11.1, optical fibers, Questions, Problems 1 to 7 and 9 · pages 124–133",
+      "fr": "Expériences 11.1 à 11.5, tableau 11.1, exemple 11.1, fibres optiques, questions, problèmes 1 à 7 et 9 · pages 124–133"
+    },
+    "title": {
+      "en": "Refraction of light",
+      "fr": "Réfraction de la lumière"
+    },
+    "summary": {
+      "en": "Semi-cylindrical glass on a graduated disc: the student reads the angles and finds sin i₁ / sin i₂ = n; total internal reflection and the critical angle for several pairs of media; optical fiber, right isosceles prism, apparent depth, the tank of Problem 1; dispersion of white light by a prism.",
+      "fr": "Bloc de verre semi-cylindrique sur un disque gradué : l’élève lit les angles et trouve sin i₁ / sin i₂ = n ; réflexion totale et angle limite pour plusieurs couples de milieux ; fibre optique, prisme rectangle isocèle, profondeur apparente, cuve du problème 1 ; dispersion de la lumière blanche par un prisme."
+    },
+    "path": "sims/sec1/refraction-of-light/",
+    "thumb": "sims/sec1/refraction-of-light/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "periodic-motion-waves",
     "grade": "sec2s",
     "grades": [
