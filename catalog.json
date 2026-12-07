@@ -1647,6 +1647,32 @@
     "status": "draft"
   },
   {
+    "id": "magnetic-field",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 17 — Magnetic field",
+      "fr": "Chapitre 17 — Champ magnétique"
+    },
+    "book": {
+      "en": "Sections 17.1 to 17.5, Figures 17.1–17.22, Exercises 1–10 · pages 262–271",
+      "fr": "Parties 17.1 à 17.5, figures 17.1–17.22, exercices 1–10 · pages 262–271"
+    },
+    "title": {
+      "en": "Magnetic field",
+      "fr": "Champ magnétique"
+    },
+    "summary": {
+      "en": "Magnets, poles and magnetic materials; the field vector shown by a needle, field lines, iron-filing spectra and a teslameter; superposition of two magnets; uniform field between the poles of a U-shape magnet; the Earth’s field with inclination, declination and horizontal component.",
+      "fr": "Aimants, pôles et substances magnétiques ; vecteur champ indiqué par une aiguille, lignes de champ, spectres à la limaille et teslamètre ; superposition de deux aimants ; champ uniforme entre les pôles d’un aimant en U ; champ terrestre avec inclinaison, déclinaison et composante horizontale."
+    },
+    "path": "sims/sec2s/magnetic-field/",
+    "thumb": "sims/sec2s/magnetic-field/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
