@@ -1361,6 +1361,32 @@
     "status": "draft"
   },
   {
+    "id": "light-propagation-sec1",
+    "grade": "sec1",
+    "grades": [
+      "sec1"
+    ],
+    "chapter": {
+      "en": "Chapter 9 — Propagation of light",
+      "fr": "Chapitre 9 — Propagation de la lumière"
+    },
+    "book": {
+      "en": "Experiments 9.1 to 9.3, light beams, objects and images, Questions 3–6, Problems 1 and 2 · pages 110–114",
+      "fr": "Expériences 9.1 à 9.3, faisceaux lumineux, objets et images, questions 3 à 6, problèmes 1 et 2 · pages 110–114"
+    },
+    "title": {
+      "en": "Propagation of light",
+      "fr": "Propagation de la lumière"
+    },
+    "summary": {
+      "en": "Shadow of an obstacle and illuminated circle behind a hole (size from similar triangles); three aligned holes; pinhole camera; divergent, convergent and parallel beams; real and virtual images; eclipses of the Sun and of the Moon.",
+      "fr": "Ombre d’une plaque et cercle éclairé derrière un trou (taille par les triangles semblables) ; trois trous alignés ; chambre noire ; faisceaux divergents, convergents et cylindriques ; images réelles et virtuelles ; éclipses du Soleil et de la Lune."
+    },
+    "path": "sims/sec1/light-propagation-sec1/",
+    "thumb": "sims/sec1/light-propagation-sec1/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "periodic-motion-waves",
     "grade": "sec2s",
     "grades": [
