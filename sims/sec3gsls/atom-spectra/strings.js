@@ -272,7 +272,7 @@ export default {
     // ---------- Info ----------
     'info.book': 'Physics, Secondary Education, Third Year, General Sciences and Life Sciences — Chapter 17: The atom (17.1, 17.2 and 17.6 for General Sciences only).',
     'info.model': [
-      'Rutherford scattering: each α particle is pushed by the nuclei with a force ∝ 1/r² (computed step by step); with Thomson’s model the positive charge fills a sphere of the size of the atom.',
+      'Rutherford scattering: each α particle is pushed by the nuclei with a force ∝ 1/r² (computed step by step); with Thomson’s model the positive charge fills a sphere of the size of the atom, and the atoms are packed against each other (no empty space): every α particle crosses atoms, but the spread charge gives only very small deviations (much less than 1°), so all pass practically straight — this is what was expected before the experiment.',
       'Bohr: h ν = Ei − Ef; hydrogen En = −13.6 / n² eV. Balmer series 1/λ = RH (1/2² − 1/n²), RH = 1.097 × 10⁷ m⁻¹.',
       'Series: Lyman → n = 1 (ultraviolet), Balmer → n = 2 (visible and near UV), Paschen → n = 3, Brackett → n = 4, Pfund → n = 5 (infrared).',
       'Calculations: h = 6.63 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s, 1 eV = 1.6 × 10⁻¹⁹ J (tolerance 1.5 %).',
@@ -547,7 +547,7 @@ export default {
 
     'info.book': 'Physique, enseignement secondaire, troisième année, séries SG et SV — Chapitre 17 : L’atome (17.1, 17.2 et 17.6 pour la série SG seulement).',
     'info.model': [
-      'Dispersion de Rutherford : chaque particule α est repoussée par les noyaux avec une force ∝ 1/r² (calcul pas à pas) ; dans le modèle de Thomson la charge positive remplit une sphère de la taille de l’atome.',
+      'Dispersion de Rutherford : chaque particule α est repoussée par les noyaux avec une force ∝ 1/r² (calcul pas à pas) ; dans le modèle de Thomson la charge positive remplit une sphère de la taille de l’atome, et les atomes sont serrés les uns contre les autres (pas de vide) : chaque particule α traverse des atomes, mais la charge répartie ne donne que de très petites déviations (bien moins de 1°), donc toutes passent pratiquement en ligne droite — c’est ce qu’on attendait avant l’expérience.',
       'Bohr : h ν = Ei − Ef ; hydrogène En = −13,6 / n² eV. Série de Balmer 1/λ = RH (1/2² − 1/n²), RH = 1,097 × 10⁷ m⁻¹.',
       'Séries : Lyman → n = 1 (ultraviolet), Balmer → n = 2 (visible et proche UV), Paschen → n = 3, Brackett → n = 4, Pfund → n = 5 (infrarouge).',
       'Calculs : h = 6,63 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s, 1 eV = 1,6 × 10⁻¹⁹ J (tolérance 1,5 %).',

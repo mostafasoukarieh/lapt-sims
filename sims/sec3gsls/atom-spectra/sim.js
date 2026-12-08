@@ -55,9 +55,13 @@ const K_A = 0.1 * V_A * V_A;     // a = K / r²: deviation 90° for an impact pa
 const R_TH = 29;                 // radius of a Thomson atom (px)
 const NUC = [];
 for (let c = 0; c < 3; c++) for (let r = 0; r < 6; r++) NUC.push({ x: 260 + c * 62, y: 66 + r * 54 + (c % 2) * 27 });
+// Thomson atoms fill the whole foil (positive charge spread everywhere, no empty space between the atoms):
+// packed spheres, so every α particle crosses atoms (teacher feedback, Nabil Karout, 8 Dec 2026)
+const NUC_TH = [];
+for (let c = 0; c < 4; c++) for (let r = -1; r < 7; r++) NUC_TH.push({ x: 244 + c * 31, y: 66 + r * 50 + (c % 2) * 25 });
 function accel(a, model) {
   let ax = 0, ay = 0, rmin = 1e9;
-  for (const n of NUC) {
+  for (const n of (model === 'thomson' ? NUC_TH : NUC)) {
     const dx = a.x - n.x, dy = a.y - n.y, d2 = dx * dx + dy * dy, d = Math.sqrt(d2);
     if (d > 120) continue;
     if (d < rmin) rmin = d;
@@ -189,7 +193,8 @@ function drawModels(ctx, st) {
   // gold foil (zoom)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 40, W, 334); ctx.clip();
   ctx.fillStyle = 'rgba(217,173,74,0.13)'; ctx.fillRect(228, 40, 124, 334);
-  for (const n of NUC) {
+  if (!ruth) { ctx.save(); ctx.beginPath(); ctx.rect(228, 40, 124, 334); ctx.clip(); }
+  for (const n of (ruth ? NUC : NUC_TH)) {
     if (ruth) {
       ctx.strokeStyle = 'rgba(47,116,200,0.35)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
       ctx.beginPath(); ctx.arc(n.x, n.y, 24, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
@@ -198,9 +203,10 @@ function drawModels(ctx, st) {
     } else {
       ctx.fillStyle = 'rgba(214,52,44,0.16)'; ctx.strokeStyle = 'rgba(214,52,44,0.45)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(n.x, n.y, R_TH, 0, TAU); ctx.fill(); ctx.stroke();
-      for (let k = 0; k < 4; k++) { const a = n.y * 0.07 + k * 1.6, r = 8 + (k % 2) * 10; ctx.fillStyle = cssVar('--minus'); ctx.beginPath(); ctx.arc(n.x + r * Math.cos(a), n.y + r * Math.sin(a), 2, 0, TAU); ctx.fill(); }
+      for (let k = 0; k < 4; k++) { const a = n.y * 0.07 + n.x * 0.05 + k * 1.6, r = 8 + (k % 2) * 10; ctx.fillStyle = cssVar('--minus'); ctx.beginPath(); ctx.arc(n.x + r * Math.cos(a), n.y + r * Math.sin(a), 2, 0, TAU); ctx.fill(); }
     }
   }
+  if (!ruth) ctx.restore();
   // trails then particles
   const drawTr = (a, alpha) => {
     const big = a.ang !== undefined && a.ang >= 5;
@@ -214,7 +220,7 @@ function drawModels(ctx, st) {
   for (const a of st.al) { drawTr(a, 1); ctx.fillStyle = cssVar('--s4'); ctx.beginPath(); ctx.arc(a.x, a.y, 3.5, 0, TAU); ctx.fill(); }
   if (st.mode === 'single') {
     ink(ctx, 1); arrow(ctx, 8, NUC[2].y + st.aim, 40, NUC[2].y + st.aim, 7);
-    ctx.strokeStyle = cssVar('--s4'); ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(NUC[2].x, NUC[2].y, 9, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    if (ruth) { ctx.strokeStyle = cssVar('--s4'); ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(NUC[2].x, NUC[2].y, 9, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
   }
   ctx.restore();
   label(ctx, t('mo.alpha'), 60, 12, { size: 12, weight: 800, color: cssVar('--s4') });
