@@ -1751,6 +1751,32 @@
     "status": "draft"
   },
   {
+    "id": "electromagnetic-force",
+    "grade": "sec2s",
+    "grades": [
+      "sec2s"
+    ],
+    "chapter": {
+      "en": "Chapter 19 — The electromagnetic force",
+      "fr": "Chapitre 19 — Force électromagnétique"
+    },
+    "book": {
+      "en": "Sections 19.1–19.3 · pages 289–299",
+      "fr": "Sections 19.1–19.3 · pages 289–299"
+    },
+    "title": {
+      "en": "The electromagnetic force",
+      "fr": "La force électromagnétique"
+    },
+    "summary": {
+      "en": "Experiment 19.1 with a rod in a U magnet, Laplace’s law with the right-hand rule, Laplace’s rails and inclined rails, rods on threads and springs, interaction of parallel currents, the loudspeaker with real sound and the DC motor with its commutator.",
+      "fr": "Expérience 19.1 avec une tige dans un aimant en U, loi de Laplace et règle de la main droite, rails de Laplace et rails inclinés, tiges sur fils et ressorts, interaction de courants parallèles, haut-parleur avec son réel et moteur à courant continu avec son collecteur."
+    },
+    "path": "sims/sec2s/electromagnetic-force/index.html",
+    "thumb": "sims/sec2s/electromagnetic-force/thumb.png",
+    "status": "draft"
+  },
+  {
     "id": "energy",
     "grade": "sec3gsls",
     "grades": [
