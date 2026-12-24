@@ -2241,5 +2241,31 @@
     "path": "sims/sec3sell/fission-fusion/",
     "thumb": "sims/sec3sell/fission-fusion/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "astronomy-history",
+    "grade": "sec3sell",
+    "grades": [
+      "sec3sell"
+    ],
+    "chapter": {
+      "en": "Chapter 7 — History of Development of Astronomy",
+      "fr": "Chapitre 7 — Histoire du Développement de l’Astronomie"
+    },
+    "book": {
+      "en": "Sections 1–4 · Questions · pages 71–80",
+      "fr": "Paragraphes 1–4 · Questions · pages 71–80"
+    },
+    "title": {
+      "en": "History of astronomy",
+      "fr": "Histoire de l’astronomie"
+    },
+    "summary": {
+      "en": "The sky of the ancients (fixed stars, wandering planets, gnomon); Ptolemy’s epicycles and retrogradation; Copernicus’ heliocentric system; Kepler’s ellipse and laws, and the unequal halves of the year; what Galileo saw with his telescope; Newton’s gravitation with the diameter of the Sun and the mass of Jupiter; who did what.",
+      "fr": "Le ciel des anciens (étoiles fixes, planètes errantes, gnomon) ; les épicycles de Ptolémée et la rétrogradation ; le système héliocentrique de Copernic ; l’ellipse et les lois de Kepler, et les deux moitiés inégales de l’année ; ce que Galilée a vu avec sa lunette ; la gravitation de Newton avec le diamètre du Soleil et la masse de Jupiter ; qui a fait quoi."
+    },
+    "path": "sims/sec3sell/astronomy-history/",
+    "thumb": "sims/sec3sell/astronomy-history/thumb.png",
+    "status": "draft"
   }
 ]
