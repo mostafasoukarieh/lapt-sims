@@ -61,12 +61,12 @@ export function plotCurves(ctx, o) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   for (let v = Math.ceil(o.xMin / sx) * sx; v <= o.xMax + 1e-9; v += sx) {
     ctx.beginPath(); ctx.moveTo(X(v), y + M.t); ctx.lineTo(X(v), y + M.t + ph); ctx.stroke();
-    ctx.fillText(num(v, dec(sx)), X(v), y + M.t + ph + 3);
+    ctx.fillText(num(v, o.xDec ?? dec(sx)), X(v), y + M.t + ph + 3);
   }
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   for (let v = Math.ceil(o.yMin / sy) * sy; v <= o.yMax + 1e-9; v += sy) {
     ctx.beginPath(); ctx.moveTo(x + M.l, Y(v)); ctx.lineTo(x + M.l + pw, Y(v)); ctx.stroke();
-    ctx.fillText(num(v, dec(sy)), x + M.l - 4, Y(v));
+    ctx.fillText(num(v, o.yDec ?? dec(sy)), x + M.l - 4, Y(v));
   }
   ctx.strokeStyle = cssVar('--text'); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(x + M.l, y + M.t); ctx.lineTo(x + M.l, y + M.t + ph); ctx.lineTo(x + M.l + pw, y + M.t + ph); ctx.stroke();

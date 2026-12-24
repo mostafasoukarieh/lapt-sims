@@ -2189,5 +2189,31 @@
     "path": "sims/sec3gsls/nuclear-reactions/",
     "thumb": "sims/sec3gsls/nuclear-reactions/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "radioactivity-sell",
+    "grade": "sec3sell",
+    "grades": [
+      "sec3sell"
+    ],
+    "chapter": {
+      "en": "Chapter 4 — Radioactivity",
+      "fr": "Chapitre 4 — La Radioactivité"
+    },
+    "book": {
+      "en": "Sections 1–4 · Solved Problem · Reading · Questions · pages 39–50",
+      "fr": "Paragraphes 1–4 · Problème résolu · Lecture · Questions · pages 39–50"
+    },
+    "title": {
+      "en": "Radioactivity",
+      "fr": "La radioactivité"
+    },
+    "summary": {
+      "en": "Nuclides and isotopes; deflection of α, β⁻, β⁺ and γ between charged plates or by a magnet; penetration through paper, aluminium, lead and air, with unknown radiations to identify; Soddy's laws on the book's equations; random decay and half-life; carbon dating (Reading).",
+      "fr": "Nucléides et isotopes ; déviation de α, β⁻, β⁺ et γ entre des plaques chargées ou par un aimant ; pénétration à travers le papier, l’aluminium, le plomb et l’air, avec des rayonnements inconnus à identifier ; lois de Soddy sur les équations du livre ; désintégration au hasard et demi-vie ; datation au carbone 14 (Lecture)."
+    },
+    "path": "sims/sec3sell/radioactivity/",
+    "thumb": "sims/sec3sell/radioactivity/thumb.png",
+    "status": "draft"
   }
 ]
