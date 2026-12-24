@@ -2267,5 +2267,31 @@
     "path": "sims/sec3sell/astronomy-history/",
     "thumb": "sims/sec3sell/astronomy-history/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "solar-system",
+    "grade": "sec3sell",
+    "grades": [
+      "sec3sell"
+    ],
+    "chapter": {
+      "en": "Chapter 8 — The Solar System",
+      "fr": "Chapitre 8 — Le Système Solaire"
+    },
+    "book": {
+      "en": "Sections 1–4 · Table 8.1 · Questions · pages 81–93",
+      "fr": "Paragraphes 1–4 · Tableau 8.1 · Questions · pages 81–93"
+    },
+    "title": {
+      "en": "The solar system",
+      "fr": "Le système solaire"
+    },
+    "summary": {
+      "en": "The planets on their orbits and the plane of the ecliptic; two bodies compared to scale with the data of Table 8.1; the structure of the Sun; why the Moon always shows the same face; comets, the asteroid belt and meteoroids; quiz, ranking by mass and Jupiter’s days — with Update notes on what has changed since the book.",
+      "fr": "Les planètes sur leurs orbites et le plan de l’écliptique ; deux corps comparés à l’échelle avec les données du tableau 8.1 ; la structure du Soleil ; pourquoi la Lune montre toujours la même face ; comètes, ceinture d’astéroïdes et météorites ; quiz, classement par masse et jours de Jupiter — avec des mises à jour sur ce qui a changé depuis le livre."
+    },
+    "path": "sims/sec3sell/solar-system/",
+    "thumb": "sims/sec3sell/solar-system/thumb.png",
+    "status": "draft"
   }
 ]
