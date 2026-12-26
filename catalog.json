@@ -2555,5 +2555,59 @@
     "thumb": "sims/sec2h/lasers/thumb.png",
     "status": "draft",
     "notRequired": "all"
+  },
+  {
+    "id": "acoustic-energy",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 11 — Acoustic energy and physiological qualities of sound",
+      "fr": "Chapitre 11 — Énergie acoustique et qualités physiologiques du son"
+    },
+    "book": {
+      "en": "Chapter 11 · pages 82–86",
+      "fr": "Chapitre 11 · pages 82–86"
+    },
+    "title": {
+      "en": "Acoustic energy and qualities of sound",
+      "fr": "Énergie acoustique et qualités du son"
+    },
+    "summary": {
+      "en": "Energy, sound level in decibels, pitch and timbre.",
+      "fr": "Énergie, niveau sonore en décibels, hauteur et timbre."
+    },
+    "path": "sims/sec2h/acoustic-energy/",
+    "thumb": "sims/sec2h/acoustic-energy/thumb.png",
+    "status": "draft",
+    "notRequired": "all"
+  },
+  {
+    "id": "musical-instruments",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 12 — Musical instruments",
+      "fr": "Chapitre 12 — Instruments de musique"
+    },
+    "book": {
+      "en": "Chapter 12 · pages 87–92",
+      "fr": "Chapitre 12 · pages 87–92"
+    },
+    "title": {
+      "en": "Vibrating strings and sound pipes",
+      "fr": "Cordes vibrantes et tuyaux sonores"
+    },
+    "summary": {
+      "en": "Laws of vibrating strings, open and closed pipes, families of instruments.",
+      "fr": "Lois des cordes vibrantes, tuyaux ouverts et fermés, familles d’instruments."
+    },
+    "path": "sims/sec2h/musical-instruments/",
+    "thumb": "sims/sec2h/musical-instruments/thumb.png",
+    "status": "draft",
+    "notRequired": "all"
   }
 ]
