@@ -2345,5 +2345,31 @@
     "path": "sims/sec2h/transformer-transport/",
     "thumb": "sims/sec2h/transformer-transport/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "home-car-electricity",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 4 — Domestic electricity and its dangers",
+      "fr": "Chapitre 4 — L’électricité domestique et ses dangers"
+    },
+    "book": {
+      "en": "Chapter 4 · pages 33–39",
+      "fr": "Chapitre 4 · pages 33–39"
+    },
+    "title": {
+      "en": "Electricity at home and in the car",
+      "fr": "L’électricité à la maison et dans la voiture"
+    },
+    "summary": {
+      "en": "House circuit and fuse, appliance labels, car circuit, dangers of electricity.",
+      "fr": "Circuit de la maison et fusible, étiquettes des appareils, circuit de la voiture, dangers."
+    },
+    "path": "sims/sec2h/home-car-electricity/",
+    "thumb": "sims/sec2h/home-car-electricity/thumb.png",
+    "status": "draft"
   }
 ]
