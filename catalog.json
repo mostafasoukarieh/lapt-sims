@@ -2475,5 +2475,31 @@
     "path": "sims/sec2h/sound-nature/",
     "thumb": "sims/sec2h/sound-nature/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "human-ear",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 10 — The human ear as a sound detector",
+      "fr": "Chapitre 10 — L’oreille humaine, détecteur de sons"
+    },
+    "book": {
+      "en": "Chapter 10 · pages 77–81",
+      "fr": "Chapitre 10 · pages 77–81"
+    },
+    "title": {
+      "en": "The human ear and ultrasound",
+      "fr": "L’oreille humaine et les ultrasons"
+    },
+    "summary": {
+      "en": "Parts of the ear, audible range, sonar and ultrasound scan.",
+      "fr": "Parties de l’oreille, domaine audible, sonar et échographie."
+    },
+    "path": "sims/sec2h/human-ear/",
+    "thumb": "sims/sec2h/human-ear/thumb.png",
+    "status": "draft"
   }
 ]
