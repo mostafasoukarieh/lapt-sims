@@ -2449,5 +2449,31 @@
     "path": "sims/sec2h/optical-systems/",
     "thumb": "sims/sec2h/optical-systems/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "sound-nature",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 9 — Vibratory nature of sound",
+      "fr": "Chapitre 9 — Nature vibratoire du son"
+    },
+    "book": {
+      "en": "Chapter 9 · pages 69–76",
+      "fr": "Chapitre 9 · pages 69–76"
+    },
+    "title": {
+      "en": "Vibratory nature of sound",
+      "fr": "Nature vibratoire du son"
+    },
+    "summary": {
+      "en": "Tuning fork and oscilloscope, sound in vacuum, spring, speed of sound.",
+      "fr": "Diapason et oscilloscope, son dans le vide, ressort, vitesse du son."
+    },
+    "path": "sims/sec2h/sound-nature/",
+    "thumb": "sims/sec2h/sound-nature/thumb.png",
+    "status": "draft"
   }
 ]
