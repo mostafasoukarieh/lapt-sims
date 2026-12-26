@@ -2423,5 +2423,31 @@
     "path": "sims/sec2h/em-waves/",
     "thumb": "sims/sec2h/em-waves/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "optical-systems",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 7 — Optical systems",
+      "fr": "Chapitre 7 — Systèmes optiques"
+    },
+    "book": {
+      "en": "Chapter 7 · pages 55–61",
+      "fr": "Chapitre 7 · pages 55–61"
+    },
+    "title": {
+      "en": "Optical systems",
+      "fr": "Systèmes optiques"
+    },
+    "summary": {
+      "en": "Pinhole camera, camera and eye, microscope, endoscope and optical fibres.",
+      "fr": "Sténopé, appareil photo et œil, microscope, endoscope et fibres optiques."
+    },
+    "path": "sims/sec2h/optical-systems/",
+    "thumb": "sims/sec2h/optical-systems/thumb.png",
+    "status": "draft"
   }
 ]
