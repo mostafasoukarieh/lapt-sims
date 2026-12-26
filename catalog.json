@@ -2397,5 +2397,31 @@
     "path": "sims/sec2h/light-sources/",
     "thumb": "sims/sec2h/light-sources/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "em-waves",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 6 — Electromagnetic waves",
+      "fr": "Chapitre 6 — Ondes électromagnétiques"
+    },
+    "book": {
+      "en": "Chapter 6 · pages 47–55",
+      "fr": "Chapitre 6 · pages 47–55"
+    },
+    "title": {
+      "en": "Electromagnetic waves",
+      "fr": "Ondes électromagnétiques"
+    },
+    "summary": {
+      "en": "Waves, spectrum and photons, microwave oven, infrared, greenhouse effect.",
+      "fr": "Ondes, spectre et photons, four à micro-ondes, infrarouge, effet de serre."
+    },
+    "path": "sims/sec2h/em-waves/",
+    "thumb": "sims/sec2h/em-waves/thumb.png",
+    "status": "draft"
   }
 ]
