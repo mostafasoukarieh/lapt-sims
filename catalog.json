@@ -2371,5 +2371,31 @@
     "path": "sims/sec2h/home-car-electricity/",
     "thumb": "sims/sec2h/home-car-electricity/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "light-sources",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 5 — Sources and aspects of light",
+      "fr": "Chapitre 5 — Sources et aspects de la lumière"
+    },
+    "book": {
+      "en": "Chapter 5 · pages 41–46",
+      "fr": "Chapitre 5 · pages 41–46"
+    },
+    "title": {
+      "en": "Sources and aspects of light",
+      "fr": "Sources et aspects de la lumière"
+    },
+    "summary": {
+      "en": "Natural and artificial sources, electric lamps, particle or wave, light as energy.",
+      "fr": "Sources naturelles et artificielles, lampes, corpuscule ou onde, la lumière comme énergie."
+    },
+    "path": "sims/sec2h/light-sources/",
+    "thumb": "sims/sec2h/light-sources/thumb.png",
+    "status": "draft"
   }
 ]
