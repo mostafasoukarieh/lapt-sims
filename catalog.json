@@ -2501,5 +2501,32 @@
     "path": "sims/sec2h/human-ear/",
     "thumb": "sims/sec2h/human-ear/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "consumption-production",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 2 — Consumption and production of electric energy",
+      "fr": "Chapitre 2 — Consommation et production de l’énergie électrique"
+    },
+    "book": {
+      "en": "Chapter 2 · pages 19–27",
+      "fr": "Chapitre 2 · pages 19–27"
+    },
+    "title": {
+      "en": "Consumption and production of electric energy",
+      "fr": "Consommation et production de l’énergie électrique"
+    },
+    "summary": {
+      "en": "Motor, electrolytic cell, cells and batteries, power stations.",
+      "fr": "Moteur, électrolyseur, piles et accumulateurs, centrales électriques."
+    },
+    "path": "sims/sec2h/consumption-production/",
+    "thumb": "sims/sec2h/consumption-production/thumb.png",
+    "status": "draft",
+    "notRequired": "all"
   }
 ]
