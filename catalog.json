@@ -2528,5 +2528,32 @@
     "thumb": "sims/sec2h/consumption-production/thumb.png",
     "status": "draft",
     "notRequired": "all"
+  },
+  {
+    "id": "lasers",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 8 — Lasers",
+      "fr": "Chapitre 8 — Les lasers"
+    },
+    "book": {
+      "en": "Chapter 8 · pages 62–67",
+      "fr": "Chapitre 8 · pages 62–67"
+    },
+    "title": {
+      "en": "Lasers",
+      "fr": "Les lasers"
+    },
+    "summary": {
+      "en": "Coherent light, stimulated emission, ruby laser.",
+      "fr": "Lumière cohérente, émission stimulée, laser à rubis."
+    },
+    "path": "sims/sec2h/lasers/",
+    "thumb": "sims/sec2h/lasers/thumb.png",
+    "status": "draft",
+    "notRequired": "all"
   }
 ]
