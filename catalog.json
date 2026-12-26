@@ -2293,5 +2293,57 @@
     "path": "sims/sec3sell/solar-system/",
     "thumb": "sims/sec3sell/solar-system/thumb.png",
     "status": "draft"
+  },
+  {
+    "id": "direct-alternating-current",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 1 — Electric current",
+      "fr": "Chapitre 1 — Courant électrique"
+    },
+    "book": {
+      "en": "Chapter 1 · pages 13–18",
+      "fr": "Chapitre 1 · pages 13–18"
+    },
+    "title": {
+      "en": "Electric current: DC and AC",
+      "fr": "Courant électrique : continu et alternatif"
+    },
+    "summary": {
+      "en": "Direct current, oscilloscope, current from a magnet, energy and power.",
+      "fr": "Courant continu, oscilloscope, courant produit par un aimant, énergie et puissance."
+    },
+    "path": "sims/sec2h/direct-alternating-current/",
+    "thumb": "sims/sec2h/direct-alternating-current/thumb.png",
+    "status": "draft"
+  },
+  {
+    "id": "transformer-transport",
+    "grade": "sec2h",
+    "grades": [
+      "sec2h"
+    ],
+    "chapter": {
+      "en": "Chapter 3 — Transformers and power transmission",
+      "fr": "Chapitre 3 — Transformateur et transport d’énergie"
+    },
+    "book": {
+      "en": "Chapter 3 · pages 28–32",
+      "fr": "Chapitre 3 · pages 28–32"
+    },
+    "title": {
+      "en": "Transformer and power transmission",
+      "fr": "Transformateur et transport d’énergie"
+    },
+    "summary": {
+      "en": "Step-up and step-down transformers, line losses, electric meter and bill.",
+      "fr": "Transformateurs survolteur et sous-volteur, pertes en ligne, compteur et facture."
+    },
+    "path": "sims/sec2h/transformer-transport/",
+    "thumb": "sims/sec2h/transformer-transport/thumb.png",
+    "status": "draft"
   }
 ]

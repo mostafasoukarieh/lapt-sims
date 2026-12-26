@@ -121,20 +121,6 @@ export function runSim({ strings, tabs, notRequired }) {
     },
     row(...items) { return el('div', { class: 'ctl btn-row' }, items); },
     hint(key) { return el('p', { class: 'muted' }, t(key)); },
-    // a table of results: rows of st[list]; cols: [headKey, (row) => text | { calc key, expected, decimals, tol }]
-    calcTable(list, cols, api2) {
-      const s = st();
-      const rows = s[list];
-      if (!rows.length) return null;
-      const head = el('tr', {}, cols.map(([h]) => el('th', {}, t(h))));
-      const body = rows.map((r) => el('tr', {}, cols.map(([, f]) => {
-        const c = f(r);
-        if (typeof c === 'string') return el('td', {}, c);
-        return calcCell(r, c.key, { ...c, onCheck: (res) => { s.fb = res; api2.refresh(); } });
-      })));
-      const clear = createButton({ labelKey: 'kit.clear', onClick: () => { s[list] = []; s.fb = null; api2.refresh(); } });
-      return el('div', {}, [el('table', { class: 'data' }, [el('thead', {}, head), el('tbody', {}, body)]), el('div', { class: 'btn-row' }, clear)]);
-    },
   };
 
   function build() {
@@ -183,6 +169,18 @@ export function runSim({ strings, tabs, notRequired }) {
   }).start();
   if (DEBUG) window.__sim = { states, shell };
 }
+// Table of s.rows with cells the student calculates. cols: [headText, (row) => text | { key, expected, decimals, tol }]
+export function calcTable(s, api, cols) {
+  if (!s.rows.length) return null;
+  const head = el('tr', {}, cols.map(([h]) => el('th', {}, h)));
+  const body = s.rows.map((r) => el('tr', {}, cols.map(([, f]) => {
+    const c = f(r);
+    return typeof c === 'string' ? el('td', {}, c) : calcCell(r, c.key, { ...c, onCheck: (res) => { s.fb = res; api.refresh(); } });
+  })));
+  const clear = createButton({ labelKey: 'kit.clear', onClick: () => { s.rows = []; s.fb = null; api.refresh(); } });
+  return el('div', {}, [el('table', { class: 'data' }, [el('thead', {}, head), el('tbody', {}, body)]), el('div', { class: 'btn-row' }, clear)]);
+}
+
 // Standard result message of a calc table: st.fb = 'ok' | 'wrong' | 'invalid'
 export const calcStatus = (s) => (s.fb === 'ok' ? [t('kit.ok'), 'good'] : s.fb === 'wrong' ? [t('kit.wrong'), 'bad'] : s.fb === 'invalid' ? [t('calc.invalid'), 'warn'] : null);
 export { calcSig };

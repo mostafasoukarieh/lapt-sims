@@ -1,6 +1,6 @@
 // Sec 2 H — Chapter 1: electric current (DC, oscilloscope, current from a magnet, energy and power).
 import strings from './strings.js';
-import { runSim, note, box, line, dot, vec, clamp, TAU, calcStatus, calcSig } from '../../../shared/tab-kit.js';
+import { runSim, note, box, line, dot, vec, clamp, TAU, calcStatus, calcSig, calcTable } from '../../../shared/tab-kit.js';
 import { t } from '../../../shared/i18n.js';
 import { num, qty } from '../../../shared/format.js';
 import { cssVar } from '../../../shared/draw.js';
@@ -173,25 +173,13 @@ const tabs = {
   },
 };
 
-import { el, createButton } from '../../../shared/controls.js';
-import { calcCell } from '../../../shared/calc-cell.js';
+import { el } from '../../../shared/controls.js';
 
 function tableOf(rows) {
   return el('table', { class: 'data' }, [
     el('thead', {}, el('tr', {}, [el('th', {}, `t (${t('min')})`), el('th', {}, 'I (mA)'), el('th', {}, `${t('sym.U')} (V)`)])),
     el('tbody', {}, rows.map((r) => el('tr', {}, [el('td', {}, num(r.t, 1)), el('td', {}, num(r.i, 2)), el('td', {}, num(r.v, 1))]))),
   ]);
-}
-// Calc table shared by the two tabs below: columns are [head, (row) => text | cell options]
-function calcTable(s, api, cols) {
-  if (!s.rows.length) return null;
-  const head = el('tr', {}, cols.map(([h]) => el('th', {}, h)));
-  const body = s.rows.map((r) => el('tr', {}, cols.map(([, f]) => {
-    const c = f(r);
-    return typeof c === 'string' ? el('td', {}, c) : calcCell(r, c.key, { ...c, onCheck: (res) => { s.fb = res; api.refresh(); } });
-  })));
-  const clear = createButton({ labelKey: 'kit.clear', onClick: () => { s.rows = []; s.fb = null; api.refresh(); } });
-  return el('div', {}, [el('table', { class: 'data' }, [el('thead', {}, head), el('tbody', {}, body)]), clear]);
 }
 const scopeTable = (s, api) => calcTable(s, api, [
   [t('col.n'), (r) => num(r.n, 1)],
